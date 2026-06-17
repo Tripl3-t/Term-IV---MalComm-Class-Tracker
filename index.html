@@ -187,8 +187,9 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
 .subject-item.active.iw    { background: var(--orange-light); border-left-color: var(--orange); }
 .subject-item.active.ms    { background: var(--ms-light);     border-left-color: var(--ms); }
 .subject-item.multi-selected { background: #fffbeb; border-left-color: #f59e0b; }
-.subject-item.dimmed { opacity: 0.35; pointer-events: none; }
+.subject-item.dimmed { opacity: 0.45; }
 .subject-item.person-hidden { display: none; }
+.subject-item.compare-pick { background: #fffbeb; border-left-color: #f59e0b; }
 
 .subject-dot {
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
@@ -932,6 +933,113 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
   .student-chip { padding: 7px 14px; }
   .hm-cell:hover { transform: none; }
 }
+
+/* ── COMPARE MODE ── */
+.compare-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+}
+.compare-toggle:hover { border-color: #f59e0b; color: #b45309; }
+.compare-toggle.active {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+.compare-toggle .compare-toggle-dot {
+  width: 8px; height: 8px; border-radius: 2px;
+  background: #cbd5e1;
+}
+.compare-toggle.active .compare-toggle-dot { background: #f59e0b; }
+
+/* Sticky compare bar (mobile, floats above tab bar) */
+.compare-bar {
+  display: none;
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 84px;
+  z-index: 105;
+  align-items: center;
+  gap: 10px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
+  font-size: 12px;
+  font-weight: 600;
+}
+.compare-bar.visible { display: flex; }
+.compare-bar .compare-bar-count {
+  background: #f59e0b;
+  color: #1f1300;
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-weight: 800;
+  font-size: 11px;
+}
+.compare-bar .compare-bar-label { flex: 1; }
+.compare-bar .compare-bar-btn {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.compare-bar .compare-bar-btn.view { background: var(--teal); }
+
+/* ── EXIT TOAST ── */
+.exit-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 23, 42, 0.94);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 20px;
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow-lg);
+}
+.exit-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── DRAGGABLE BOTTOM SHEET ── */
+.modal-card.dragging { transition: none !important; }
+/* enlarge the touch target for the drag handle without changing its look */
+@media (max-width: 640px) {
+  .modal-drag-handle {
+    touch-action: none;
+    box-sizing: content-box;
+    padding: 12px 0;
+    margin: -20px auto 8px;
+    background-clip: content-box;
+  }
+}
 </style>
 </head>
 <body>
@@ -960,7 +1068,11 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
       </div>
       <div class="panel-header-label" style="margin-top:4px">Subjects</div>
       <input class="search-input" id="subject-search" placeholder="Search subject…" oninput="filterSubjectList()">
-      <div class="multi-hint">Ctrl+Click to select multiple subjects</div>
+      <button class="compare-toggle" id="compare-toggle" onclick="toggleCompareMode()">
+        <span class="compare-toggle-dot"></span>
+        <span id="compare-toggle-label">Compare subjects</span>
+      </button>
+      <div class="multi-hint">Tap Compare, or long-press a subject, to compare multiple</div>
     </div>
     <div class="subject-list" id="subject-list"></div>
     <div class="left-footer">
@@ -972,9 +1084,8 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
   <!-- CENTER -->
   <div class="center-panel mobile-active" id="center-panel"></div>
 
-  <!-- RIGHT: Roster -->
+  <!-- RIGHT: Roster (desktop only) -->
   <div class="right-panel" id="right-panel">
-    <button class="mobile-back-btn" id="back-to-center-2" onclick="mobileShowTab('center')" style="display:none">&#8592; Back</button>
     <div class="panel-header">
       <h2 id="roster-title">Roster</h2>
     </div>
@@ -996,12 +1107,19 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
       <span class="tab-icon">&#128200;</span>
       Overview
     </button>
-    <button class="tab-btn" id="tab-roster" onclick="mobileShowTab('right')">
-      <span class="tab-icon">&#128100;</span>
-      Roster
-    </button>
   </div>
 </div>
+
+<!-- Sticky compare bar (mobile) -->
+<div class="compare-bar" id="compare-bar">
+  <span class="compare-bar-count" id="compare-bar-count">0</span>
+  <span class="compare-bar-label">subjects to compare</span>
+  <button class="compare-bar-btn view" id="compare-bar-view" onclick="viewCompare()">View</button>
+  <button class="compare-bar-btn" onclick="clearSelection()">Clear</button>
+</div>
+
+<!-- Exit toast -->
+<div class="exit-toast" id="exit-toast">Press back again to exit</div>
 
 <!-- Student Modal -->
 <div class="student-modal" id="student-modal" onclick="closeModal(event)">
@@ -1079,40 +1197,108 @@ const STUDENTS = [
 let selectedSubjects  = [];
 let highlightedStudent = null;
 let activePerson      = null;
+let activeTab         = 'center';   // 'left' | 'center'  (mobile panel in view)
+let modalStudent      = null;       // name of student whose sheet is open, or null
+let compareMode       = false;      // multi-select mode for touch
 let isMobile = () => window.innerWidth <= 640;
+
+const STORE_KEY = 'classfinder.lastview.v1';
+
+// ─────────────────────────────────────────────
+// SNAPSHOT / PERSISTENCE / HISTORY
+// ─────────────────────────────────────────────
+// A single object captures every navigable bit of UI state. We push it to
+// history on each forward action and restore it on popstate, so the device
+// back gesture/button walks backwards through the app instead of leaving it.
+function getSnapshot() {
+  return {
+    activePerson,
+    selectedSubjects: [...selectedSubjects],
+    activeTab,
+    modalStudent,
+    compareMode,
+  };
+}
+
+function persist() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(getSnapshot())); } catch (e) {}
+}
+
+function loadPersisted() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    // Validate the saved person/subjects still exist in the data.
+    if (s.activePerson && !STUDENTS.some(x => x.name === s.activePerson)) s.activePerson = null;
+    if (Array.isArray(s.selectedSubjects))
+      s.selectedSubjects = s.selectedSubjects.filter(a => COURSES.some(c => c.abbr === a));
+    else s.selectedSubjects = [];
+    return s;
+  } catch (e) { return null; }
+}
+
+// Push the current state as a new history entry (a forward navigation step).
+// History may be unavailable (sandboxed iframe / file://); never let that break the app.
+let historyOK = true;
+function pushNav() {
+  if (historyOK) {
+    try { history.pushState({ app: true, snap: getSnapshot() }, ''); }
+    catch (e) { historyOK = false; }
+  }
+  persist();
+}
+
+// Apply a snapshot to the live state + DOM WITHOUT touching history.
+function applySnapshot(s) {
+  activePerson     = s.activePerson || null;
+  selectedSubjects = Array.isArray(s.selectedSubjects) ? [...s.selectedSubjects] : [];
+  activeTab        = s.activeTab || 'center';
+  compareMode      = !!s.compareMode;
+  document.getElementById('person-select').value = activePerson || '';
+  updatePersonBar();
+  updateCompareToggle();
+  filterSubjectList();
+  // Modal state
+  if (s.modalStudent) openModalDOM(s.modalStudent);
+  else closeModalDOM();
+  render();
+  persist();
+}
 
 // ─────────────────────────────────────────────
 // MOBILE TAB NAVIGATION
 // ─────────────────────────────────────────────
-function mobileShowTab(tab) {
-  if (!isMobile()) return;
+// Low-level: reflect `activeTab` in the DOM. No history side effects.
+function applyTabDOM() {
+  const panels = { left:'left-panel', center:'center-panel' };
   ['left-panel','center-panel','right-panel'].forEach(id => {
     document.getElementById(id).classList.remove('mobile-active');
   });
-  const map = { left:'left-panel', center:'center-panel', right:'right-panel' };
-  document.getElementById(map[tab]).classList.add('mobile-active');
-
-  ['tab-subjects','tab-overview','tab-roster'].forEach(id => {
-    document.getElementById(id).classList.remove('active');
-  });
-  const tabMap = { left:'tab-subjects', center:'tab-overview', right:'tab-roster' };
-  document.getElementById(tabMap[tab]).classList.add('active');
-
-  // Back button visibility
-  document.getElementById('back-to-center').style.display = tab === 'left' ? 'flex' : 'none';
-  document.getElementById('back-to-center-2').style.display = tab === 'right' ? 'flex' : 'none';
-}
-
-function ensureMobileLayout() {
   if (!isMobile()) {
-    ['left-panel','center-panel','right-panel'].forEach(id => {
-      document.getElementById(id).classList.remove('mobile-active');
-    });
+    // Clear any inline display left over from a mobile session so CSS can hide it.
+    document.getElementById('back-to-center').style.display = '';
     return;
   }
-  // Ensure at least one panel is active
-  const anyActive = document.querySelector('.left-panel.mobile-active, .center-panel.mobile-active, .right-panel.mobile-active');
-  if (!anyActive) mobileShowTab('center');
+  document.getElementById(panels[activeTab] || 'center-panel').classList.add('mobile-active');
+
+  ['tab-subjects','tab-overview'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  const tabMap = { left:'tab-subjects', center:'tab-overview' };
+  document.getElementById(tabMap[activeTab] || 'tab-overview').classList.add('active');
+
+  document.getElementById('back-to-center').style.display = activeTab === 'left' ? 'flex' : 'none';
+}
+
+// User tapped a tab (or we navigate programmatically): a forward step.
+function mobileShowTab(tab) {
+  if (tab === 'right') tab = 'center';          // roster tab removed on mobile
+  if (!isMobile()) return;
+  if (tab === activeTab) return;
+  activeTab = tab;
+  pushNav();
+  applyTabDOM();
 }
 
 // ─────────────────────────────────────────────
@@ -1178,12 +1364,35 @@ function buildSubjectList() {
       <div class="subject-name">${c.abbr}<br><span style="font-weight:400;color:#888;font-size:10px">${c.full}</span></div>
       <div class="subject-badge" id="badge-${c.abbr}">${getEnrolledInCourse(c.abbr).length}</div>
     `;
-    div.onclick = (e) => {
-      toggleSubject(c.abbr, e.ctrlKey || e.metaKey);
-      if (isMobile()) mobileShowTab('center');
-    };
+    attachSubjectHandlers(div, c.abbr);
     container.appendChild(div);
   });
+}
+
+// Tap = select (or toggle in compare mode); Ctrl/Cmd-click or compare mode = multi;
+// long-press (touch) = add to comparison.
+function attachSubjectHandlers(el, abbr) {
+  el.onclick = (e) => {
+    if (el.dataset.suppressClick === '1') { el.dataset.suppressClick = '0'; return; }
+    toggleSubject(abbr, e.ctrlKey || e.metaKey || compareMode);
+  };
+
+  let lpTimer = null;
+  const startLP = () => {
+    el.dataset.suppressClick = '0';
+    lpTimer = setTimeout(() => {
+      lpTimer = null;
+      el.dataset.suppressClick = '1';   // swallow the click that follows touchend
+      if (!compareMode) { compareMode = true; updateCompareToggle(); }
+      haptic(15);
+      toggleSubject(abbr, true);
+    }, 450);
+  };
+  const cancelLP = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+  el.addEventListener('touchstart', startLP, { passive: true });
+  el.addEventListener('touchend', cancelLP);
+  el.addEventListener('touchmove', cancelLP, { passive: true });
+  el.addEventListener('touchcancel', cancelLP);
 }
 
 function filterSubjectList() {
@@ -1204,16 +1413,21 @@ function onPersonChange() {
   const val = document.getElementById('person-select').value;
   activePerson = val || null;
   selectedSubjects = [];
+  compareMode = false;
   updatePersonBar();
+  updateCompareToggle();
   filterSubjectList();
+  pushNav();
   render();
 }
 
 function clearPerson() {
   activePerson = null;
   document.getElementById('person-select').value = '';
+  selectedSubjects = [];
   updatePersonBar();
   filterSubjectList();
+  pushNav();
   render();
 }
 
@@ -1240,16 +1454,69 @@ function toggleSubject(abbr, multi) {
     const idx = selectedSubjects.indexOf(abbr);
     if (idx >= 0) selectedSubjects.splice(idx, 1);
     else selectedSubjects.push(abbr);
+    haptic(8);
+    // Stay on the subjects list while building a comparison set on mobile.
+    pushNav();
+    render();
   } else {
     selectedSubjects = (selectedSubjects.length === 1 && selectedSubjects[0] === abbr) ? [] : [abbr];
+    if (isMobile() && selectedSubjects.length) activeTab = 'center';
+    haptic(8);
+    pushNav();
+    render();
   }
-  render();
 }
 
 function clearSelection() {
   selectedSubjects = [];
   highlightedStudent = null;
+  compareMode = false;
+  updateCompareToggle();
+  pushNav();
   render();
+}
+
+// Jump to the comparison view from the sticky compare bar.
+function viewCompare() {
+  if (selectedSubjects.length < 1) return;
+  if (isMobile()) activeTab = 'center';
+  pushNav();
+  render();
+}
+
+// ─────────────────────────────────────────────
+// COMPARE MODE
+// ─────────────────────────────────────────────
+function toggleCompareMode() {
+  compareMode = !compareMode;
+  if (!compareMode && selectedSubjects.length > 1) {
+    // leaving compare mode keeps the comparison; nothing to clear
+  }
+  updateCompareToggle();
+  pushNav();
+  render();
+}
+
+function updateCompareToggle() {
+  const btn = document.getElementById('compare-toggle');
+  const label = document.getElementById('compare-toggle-label');
+  if (!btn) return;
+  btn.classList.toggle('active', compareMode);
+  label.textContent = compareMode ? 'Comparing — tap subjects to add' : 'Compare subjects';
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compare-bar');
+  if (!bar) return;
+  const n = selectedSubjects.length;
+  const show = isMobile() && (compareMode || n > 1) && n >= 1;
+  bar.classList.toggle('visible', show);
+  if (show) {
+    document.getElementById('compare-bar-count').textContent = n;
+    bar.querySelector('.compare-bar-label').textContent =
+      n === 1 ? 'subject — add more to compare' : `subjects · ${selectedSubjects.join(' + ')}`;
+    document.getElementById('compare-bar-view').style.display = n > 1 ? '' : 'none';
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -1267,16 +1534,22 @@ function render() {
     renderIntersection(selectedSubjects);
     renderRosterIntersection(selectedSubjects);
   }
-  ensureMobileLayout();
+  applyTabDOM();
+  updateCompareBar();
 }
 
 function updateLeftHighlights() {
+  // On mobile the subjects tab always shows the full, tappable list (no dimming),
+  // so returning to it after viewing details never blocks re-selection.
+  const dimAllowed = !isMobile();
   document.querySelectorAll('.subject-item').forEach(el => {
     const abbr = el.dataset.abbr;
-    el.classList.remove('active','multi-selected','dimmed');
+    el.classList.remove('active','multi-selected','dimmed','compare-pick');
+    const picked = selectedSubjects.includes(abbr);
     if (selectedSubjects.length === 1 && selectedSubjects[0] === abbr) el.classList.add('active');
-    else if (selectedSubjects.length > 1 && selectedSubjects.includes(abbr)) el.classList.add('multi-selected');
-    else if (selectedSubjects.length > 0) el.classList.add('dimmed');
+    else if (selectedSubjects.length > 1 && picked) el.classList.add('multi-selected');
+    else if (compareMode && picked) el.classList.add('compare-pick');
+    else if (selectedSubjects.length > 0 && dimAllowed) el.classList.add('dimmed');
   });
   const info = document.getElementById('selection-info');
   if (selectedSubjects.length === 0) info.textContent = activePerson ? `Person: ${activePerson}` : 'No subject selected';
@@ -1347,7 +1620,8 @@ function buildMiniHeatmap(coursesSorted) {
     d.className = 'hm-col-label' + (c.ms ? ' ms-label' : c.iw ? ' iw-label' : '');
     d.textContent = c.abbr;
     d.title = c.full;
-    d.onclick = () => { selectedSubjects = [c.abbr]; render(); if (isMobile()) mobileShowTab('center'); };
+    d.dataset.tip = `${c.abbr} — ${c.full}`;
+    d.onclick = () => toggleSubject(c.abbr, compareMode);
     labels.appendChild(d);
   });
 
@@ -1384,10 +1658,12 @@ function buildMiniHeatmap(coursesSorted) {
         cell.className = 'hm-cell ' + (c.ms ? 'ms' : c.iw ? 'iw' : 'e');
         cell.textContent = enrollment.s;
         cell.title = `${s.name} · ${c.abbr} · Sec ${enrollment.s}\n${c.full}`;
-        cell.onclick = () => { selectedSubjects = [c.abbr]; render(); if (isMobile()) mobileShowTab('center'); };
+        cell.dataset.tip = `${s.name} · ${c.abbr} · Sec ${enrollment.s}<br><span style="opacity:.7">${c.full}</span>`;
+        cell.onclick = () => toggleSubject(c.abbr, compareMode);
       } else {
         cell.className = 'hm-cell';
         cell.title = `${s.name} — not enrolled in ${c.abbr}`;
+        cell.dataset.tip = `${s.name} — not enrolled in ${c.abbr}`;
       }
       row.appendChild(cell);
     });
@@ -1520,7 +1796,7 @@ function renderRosterDefault() {
     filteredCourses.forEach(c => {
       const co = courseObj(c.a);
       const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
-      html += `<div class="roster-item" onclick="selectedSubjects=['${c.a}'];render();if(isMobile())mobileShowTab('center')">
+      html += `<div class="roster-item" onclick="toggleSubject('${c.a}', false)">
         <div class="r-sec ${secClass(c.s)}">${c.s}</div>
         <div>
           <div class="r-name" style="color:${col}">${c.a}</div>
@@ -1585,9 +1861,11 @@ function renderRosterIntersection(abbrs) {
 // ─────────────────────────────────────────────
 // STUDENT MODAL
 // ─────────────────────────────────────────────
-function openStudentModal(name) {
+// Low-level: fill + show the sheet. No history side effects.
+function openModalDOM(name) {
   const s = STUDENTS.find(x => x.name === name);
   if (!s) return;
+  modalStudent = name;
   highlightedStudent = name;
   document.getElementById('modal-name').textContent = s.name;
   document.getElementById('modal-roll').textContent = `${s.roll} · ${s.courses.length} courses this term`;
@@ -1603,18 +1881,104 @@ function openStudentModal(name) {
       ${badge}
     </div>`;
   }).join('');
+  const card = document.getElementById('modal-card');
+  card.style.transform = '';
+  card.classList.remove('dragging');
   document.getElementById('student-modal').classList.add('open');
+}
+
+function closeModalDOM() {
+  modalStudent = null;
+  highlightedStudent = null;
+  const card = document.getElementById('modal-card');
+  card.style.transform = '';
+  card.classList.remove('dragging');
+  document.getElementById('student-modal').classList.remove('open');
+}
+
+// User opening a student: a forward navigation step.
+function openStudentModal(name) {
+  if (!STUDENTS.some(x => x.name === name)) return;
+  openModalDOM(name);
+  pushNav();
   render();
 }
 
 function closeModal(e) {
   if (e.target === document.getElementById('student-modal')) closeModalBtn();
 }
+// Closing the sheet = go back one history step (the entry where it was closed).
 function closeModalBtn() {
-  document.getElementById('student-modal').classList.remove('open');
-  highlightedStudent = null;
-  render();
+  if (modalStudent && history.state && history.state.snap && history.state.snap.modalStudent) {
+    history.back();
+  } else {
+    closeModalDOM();
+    render();
+    persist();
+  }
 }
+
+// ─────────────────────────────────────────────
+// HAPTICS + TAP-TO-REVEAL TOOLTIPS
+// ─────────────────────────────────────────────
+function haptic(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms || 8); } catch (e) {} } }
+
+let tipTimer = null;
+function showTipFor(el, x, y) {
+  const tip = document.getElementById('tooltip');
+  const text = el.dataset.tip;
+  if (!text) return;
+  tip.innerHTML = text;
+  tip.style.display = 'block';
+  // Position above the touch point, clamped to viewport.
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+  let top = y - h - 14;
+  if (top < 8) top = y + 18;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => { tip.style.display = 'none'; }, 1800);
+}
+
+// On touch devices, reveal the (otherwise hover-only) detail on tap.
+document.addEventListener('touchstart', e => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) return;
+  const t = e.touches[0];
+  showTipFor(el, t.clientX, t.clientY);
+}, { passive: true });
+
+// ─────────────────────────────────────────────
+// SWIPE-DOWN TO DISMISS BOTTOM SHEET
+// ─────────────────────────────────────────────
+(function setupSheetSwipe() {
+  const card = document.getElementById('modal-card');
+  let startY = 0, dy = 0, dragging = false;
+
+  function canStart(target) {
+    // Only start a downward drag from the handle, or when the sheet is scrolled to top.
+    return isMobile() && (target.closest('.modal-drag-handle') || card.scrollTop <= 0);
+  }
+  card.addEventListener('touchstart', e => {
+    if (!canStart(e.target)) return;
+    startY = e.touches[0].clientY; dy = 0; dragging = true;
+    card.classList.add('dragging');
+  }, { passive: true });
+  card.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy < 0) dy = 0;                       // only follow downward drags
+    card.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  card.addEventListener('touchend', () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('dragging');
+    if (dy > 110) { haptic(12); closeModalBtn(); }
+    else card.style.transform = '';           // snap back
+  });
+})();
 
 // ─────────────────────────────────────────────
 // KEYBOARD
@@ -1622,7 +1986,7 @@ function closeModalBtn() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (document.getElementById('student-modal').classList.contains('open')) closeModalBtn();
-    else clearSelection();
+    else if (selectedSubjects.length || activePerson) history.back();
   }
 });
 
@@ -1630,28 +1994,69 @@ document.addEventListener('keydown', e => {
 // RESPONSIVE RESIZE
 // ─────────────────────────────────────────────
 window.addEventListener('resize', () => {
-  if (!isMobile()) {
-    ['left-panel','center-panel','right-panel'].forEach(id => {
-      document.getElementById(id).classList.remove('mobile-active');
-    });
+  applyTabDOM();
+  updateCompareBar();
+});
+
+// ─────────────────────────────────────────────
+// HISTORY: back gesture / button walks back through the app
+// ─────────────────────────────────────────────
+let exitArmed = false, exitTimer = null;
+
+window.addEventListener('popstate', e => {
+  const st = e.state;
+  if (st && st.trap) {
+    // We've hit the bottom sentinel — the user is trying to leave the app.
+    if (exitArmed) { history.back(); return; }   // second press: actually leave
+    exitArmed = true;
+    showExitToast();
+    clearTimeout(exitTimer);
+    exitTimer = setTimeout(() => { exitArmed = false; }, 2000);
+    // Re-push the live view so the app stays put.
+    history.pushState({ app: true, snap: getSnapshot() }, '');
+    return;
+  }
+  if (st && st.app && st.snap) {
+    applySnapshot(st.snap);
   } else {
-    ensureMobileLayout();
+    applySnapshot(getSnapshot());
   }
 });
+
+function showExitToast() {
+  const t = document.getElementById('exit-toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1900);
+}
 
 // ─────────────────────────────────────────────
 // INIT
 // ─────────────────────────────────────────────
 buildPersonSelect();
 buildSubjectList();
-render();
 
-// Set initial mobile state
-if (isMobile()) {
-  document.getElementById('left-panel').classList.remove('mobile-active');
-  document.getElementById('center-panel').classList.add('mobile-active');
-  document.getElementById('right-panel').classList.remove('mobile-active');
+// Restore the full last view (person + selection + tab) from a previous visit.
+const saved = loadPersisted();
+if (saved) {
+  activePerson     = saved.activePerson || null;
+  selectedSubjects = saved.selectedSubjects || [];
+  activeTab        = saved.activeTab || 'center';
+  compareMode      = !!saved.compareMode && selectedSubjects.length > 0;
+  document.getElementById('person-select').value = activePerson || '';
+  // We don't auto-reopen a student sheet on a fresh load.
+  modalStudent = null;
 }
+updatePersonBar();
+updateCompareToggle();
+filterSubjectList();
+
+// Seed the history stack: a bottom trap (for the exit guard) + the live view.
+try {
+  history.replaceState({ trap: true }, '');
+  history.pushState({ app: true, snap: getSnapshot() }, '');
+} catch (e) { historyOK = false; }
+
+render();
 </script>
 </body>
 </html>
