@@ -1040,6 +1040,62 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
     background-clip: content-box;
   }
 }
+
+/* ── COMPARE TWO PEOPLE ── */
+.compare-people-pickers {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+.cp-picker { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cp-picker label {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.6px;
+}
+.cp-swap {
+  flex-shrink: 0;
+  width: 42px; height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--grey);
+  color: var(--muted);
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+}
+.cp-swap:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+.cp-swap:active { transform: scale(0.92); }
+
+.cp-result-card {
+  background: #fff; border-radius: 14px; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border); padding: 4px 18px;
+}
+.cp-empty {
+  background: #fff; border-radius: 14px; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  padding: 32px 20px; text-align: center; color: var(--muted); font-size: 13px;
+  line-height: 1.6;
+}
+.cp-empty .cp-empty-icon { font-size: 34px; display: block; margin-bottom: 10px; }
+.cp-empty strong { color: var(--navy); }
+
+@media (max-width: 640px) {
+  .compare-people-pickers {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .cp-swap { width: 100%; height: 34px; }
+  .cp-result-card { border-radius: 12px; }
+}
 </style>
 </head>
 <body>
@@ -1073,6 +1129,10 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
         <span id="compare-toggle-label">Compare subjects</span>
       </button>
       <div class="multi-hint">Tap Compare, or long-press a subject, to compare multiple</div>
+      <button class="compare-toggle" id="people-compare-toggle" onclick="togglePeopleCompare()">
+        <span class="compare-toggle-dot"></span>
+        <span id="people-compare-label">Compare two people</span>
+      </button>
     </div>
     <div class="subject-list" id="subject-list"></div>
     <div class="left-footer">
@@ -1106,6 +1166,10 @@ header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
     <button class="tab-btn active" id="tab-overview" onclick="mobileShowTab('center')">
       <span class="tab-icon">&#128200;</span>
       Overview
+    </button>
+    <button class="tab-btn" id="tab-compare" onclick="mobileShowTab('compare')">
+      <span class="tab-icon">&#128101;</span>
+      Compare
     </button>
   </div>
 </div>
@@ -1199,7 +1263,9 @@ let highlightedStudent = null;
 let activePerson      = null;
 let activeTab         = 'center';   // 'left' | 'center'  (mobile panel in view)
 let modalStudent      = null;       // name of student whose sheet is open, or null
-let compareMode       = false;      // multi-select mode for touch
+let compareMode       = false;      // multi-select mode for touch (subjects)
+let comparePeopleMode = false;      // standalone "compare two people" view
+let comparePeople     = [null, null];
 let isMobile = () => window.innerWidth <= 640;
 
 const STORE_KEY = 'classfinder.lastview.v1';
@@ -1217,6 +1283,8 @@ function getSnapshot() {
     activeTab,
     modalStudent,
     compareMode,
+    comparePeopleMode,
+    comparePeople: [...comparePeople],
   };
 }
 
@@ -1234,6 +1302,12 @@ function loadPersisted() {
     if (Array.isArray(s.selectedSubjects))
       s.selectedSubjects = s.selectedSubjects.filter(a => COURSES.some(c => c.abbr === a));
     else s.selectedSubjects = [];
+    // Validate the two compared people still exist and aren't duplicates.
+    s.comparePeople = Array.isArray(s.comparePeople) ? s.comparePeople.slice(0, 2) : [];
+    s.comparePeople = s.comparePeople.map(n => (n && STUDENTS.some(x => x.name === n)) ? n : null);
+    while (s.comparePeople.length < 2) s.comparePeople.push(null);
+    if (s.comparePeople[0] && s.comparePeople[0] === s.comparePeople[1]) s.comparePeople[1] = null;
+    s.comparePeopleMode = !!s.comparePeopleMode;
     return s;
   } catch (e) { return null; }
 }
@@ -1255,6 +1329,9 @@ function applySnapshot(s) {
   selectedSubjects = Array.isArray(s.selectedSubjects) ? [...s.selectedSubjects] : [];
   activeTab        = s.activeTab || 'center';
   compareMode      = !!s.compareMode;
+  comparePeopleMode = !!s.comparePeopleMode;
+  comparePeople    = Array.isArray(s.comparePeople) ? [...s.comparePeople] : [null, null];
+  while (comparePeople.length < 2) comparePeople.push(null);
   document.getElementById('person-select').value = activePerson || '';
   updatePersonBar();
   updateCompareToggle();
@@ -1282,11 +1359,16 @@ function applyTabDOM() {
   }
   document.getElementById(panels[activeTab] || 'center-panel').classList.add('mobile-active');
 
-  ['tab-subjects','tab-overview'].forEach(id => {
+  ['tab-subjects','tab-overview','tab-compare'].forEach(id => {
     document.getElementById(id).classList.remove('active');
   });
-  const tabMap = { left:'tab-subjects', center:'tab-overview' };
-  document.getElementById(tabMap[activeTab] || 'tab-overview').classList.add('active');
+  // The center area hosts both the Overview and the Compare-people screens;
+  // `comparePeopleMode` decides which tab reads as active.
+  let activeTabId;
+  if (activeTab === 'left') activeTabId = 'tab-subjects';
+  else if (comparePeopleMode) activeTabId = 'tab-compare';
+  else activeTabId = 'tab-overview';
+  document.getElementById(activeTabId).classList.add('active');
 
   document.getElementById('back-to-center').style.display = activeTab === 'left' ? 'flex' : 'none';
 }
@@ -1295,10 +1377,23 @@ function applyTabDOM() {
 function mobileShowTab(tab) {
   if (tab === 'right') tab = 'center';          // roster tab removed on mobile
   if (!isMobile()) return;
-  if (tab === activeTab) return;
-  activeTab = tab;
+
+  if (tab === 'compare') {
+    // Show the people-compare screen in the center area.
+    if (comparePeopleMode && activeTab === 'center') return;
+    comparePeopleMode = true;
+    activeTab = 'center';
+  } else if (tab === 'center') {
+    // Overview always leaves people-compare mode.
+    if (activeTab === 'center' && !comparePeopleMode) return;
+    comparePeopleMode = false;
+    activeTab = 'center';
+  } else { // 'left' — Subjects panel keeps whatever the center is showing.
+    if (activeTab === 'left') return;
+    activeTab = 'left';
+  }
   pushNav();
-  applyTabDOM();
+  render();   // render() rebuilds the center content and calls applyTabDOM()
 }
 
 // ─────────────────────────────────────────────
@@ -1414,6 +1509,7 @@ function onPersonChange() {
   activePerson = val || null;
   selectedSubjects = [];
   compareMode = false;
+  comparePeopleMode = false;
   updatePersonBar();
   updateCompareToggle();
   filterSubjectList();
@@ -1425,6 +1521,7 @@ function clearPerson() {
   activePerson = null;
   document.getElementById('person-select').value = '';
   selectedSubjects = [];
+  comparePeopleMode = false;
   updatePersonBar();
   filterSubjectList();
   pushNav();
@@ -1446,6 +1543,7 @@ function updatePersonBar() {
 // SELECTION
 // ─────────────────────────────────────────────
 function toggleSubject(abbr, multi) {
+  comparePeopleMode = false;   // picking a subject leaves the people-compare view
   if (activePerson) {
     const p = STUDENTS.find(x => x.name === activePerson);
     if (!p.courses.some(c => c.a === abbr)) return;
@@ -1509,7 +1607,7 @@ function updateCompareBar() {
   const bar = document.getElementById('compare-bar');
   if (!bar) return;
   const n = selectedSubjects.length;
-  const show = isMobile() && (compareMode || n > 1) && n >= 1;
+  const show = !comparePeopleMode && isMobile() && (compareMode || n > 1) && n >= 1;
   bar.classList.toggle('visible', show);
   if (show) {
     document.getElementById('compare-bar-count').textContent = n;
@@ -1520,11 +1618,187 @@ function updateCompareBar() {
 }
 
 // ─────────────────────────────────────────────
+// COMPARE TWO PEOPLE  (standalone, independent of the person filter)
+// ─────────────────────────────────────────────
+// Classes where BOTH students share the same subject AND the same section.
+function sharedClasses(nameA, nameB) {
+  const a = STUDENTS.find(x => x.name === nameA);
+  const b = STUDENTS.find(x => x.name === nameB);
+  if (!a || !b) return [];
+  return a.courses.filter(ca => b.courses.some(cb => cb.a === ca.a && cb.s === ca.s));
+}
+
+// Enter / leave the people-compare view (desktop button + mobile Compare tab).
+function enterComparePeople() {
+  comparePeopleMode = true;
+  selectedSubjects = [];
+  compareMode = false;
+  updateCompareToggle();
+  if (isMobile()) activeTab = 'center';
+  pushNav();
+  render();
+}
+function exitComparePeople() {
+  comparePeopleMode = false;
+  if (isMobile()) activeTab = 'center';
+  pushNav();
+  render();
+}
+function togglePeopleCompare() {
+  if (comparePeopleMode) exitComparePeople();
+  else enterComparePeople();
+}
+
+function updatePeopleToggle() {
+  const btn = document.getElementById('people-compare-toggle');
+  if (!btn) return;
+  btn.classList.toggle('active', comparePeopleMode);
+  document.getElementById('people-compare-label').textContent =
+    comparePeopleMode ? 'Comparing people — exit' : 'Compare two people';
+}
+
+// A person picked in one slot; rebuild the other slot's options (de-duped).
+function onComparePersonChange(slot, value) {
+  comparePeople[slot] = value || null;
+  const other = slot === 0 ? 1 : 0;
+  if (comparePeople[slot] && comparePeople[other] === comparePeople[slot]) comparePeople[other] = null;
+  pushNav();
+  render();
+}
+
+function swapComparePeople() {
+  comparePeople = [comparePeople[1], comparePeople[0]];
+  pushNav();
+  render();
+}
+
+// <option> list for a slot, excluding whoever is chosen in the other slot.
+function comparePersonOptions(slotValue, otherValue) {
+  let opts = '<option value="">— Select a person —</option>';
+  [...STUDENTS].sort((a,b) => a.name.localeCompare(b.name)).forEach(s => {
+    if (s.name === otherValue) return;
+    const sel = s.name === slotValue ? ' selected' : '';
+    opts += `<option value="${s.name}"${sel}>${s.name} (${s.roll})</option>`;
+  });
+  return opts;
+}
+
+function renderComparePeople() {
+  const [p1, p2] = comparePeople;
+  const shared = (p1 && p2) ? sharedClasses(p1, p2) : [];
+
+  const pickers = `
+    <div class="compare-people-pickers">
+      <div class="cp-picker">
+        <label>Person 1</label>
+        <select class="person-select" onchange="onComparePersonChange(0, this.value)">
+          ${comparePersonOptions(p1, p2)}
+        </select>
+      </div>
+      <button class="cp-swap" onclick="swapComparePeople()" title="Swap people" aria-label="Swap people">&#8644;</button>
+      <div class="cp-picker">
+        <label>Person 2</label>
+        <select class="person-select" onchange="onComparePersonChange(1, this.value)">
+          ${comparePersonOptions(p2, p1)}
+        </select>
+      </div>
+    </div>`;
+
+  let body;
+  if (!p1 || !p2) {
+    body = `
+      <div class="cp-empty">
+        <span class="cp-empty-icon">&#128101;</span>
+        Pick <strong>two people</strong> above to see every class they attend together —
+        same subject <em>and</em> same section.
+      </div>`;
+  } else if (shared.length === 0) {
+    body = `
+      <div class="intersection-bar"><strong>${p1}</strong> &amp; <strong>${p2}</strong> · no shared classes</div>
+      <div class="cp-empty">
+        <span class="cp-empty-icon">&#129335;</span>
+        <strong>${p1}</strong> and <strong>${p2}</strong> aren't in any class together
+        in the same section.
+      </div>`;
+  } else {
+    const rows = shared
+      .sort((a,b) => a.a.localeCompare(b.a))
+      .map(c => {
+        const co = courseObj(c.a);
+        const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
+        const badge = co.ms ? '<span class="ms-badge" style="flex-shrink:0">MS</span>'
+                            : co.iw ? '<span class="iw-badge" style="flex-shrink:0">IW</span>' : '';
+        return `<div class="course-row">
+          <span class="sec-pill ${secClass(c.s)}" style="flex-shrink:0">Sec ${c.s}</span>
+          <span style="font-weight:800;color:${col};min-width:58px">${c.a}</span>
+          <span style="color:var(--muted);flex:1">${co ? co.full : c.a}</span>
+          ${badge}
+        </div>`;
+      }).join('');
+    body = `
+      <div class="intersection-bar">
+        <strong>${p1}</strong> &amp; <strong>${p2}</strong> share
+        <strong>${shared.length}</strong> class${shared.length !== 1 ? 'es' : ''}
+        — same subject &amp; section
+      </div>
+      <div>
+        <div class="section-heading" style="margin:4px 0 8px">Classes you attend together</div>
+        <div class="cp-result-card">${rows}</div>
+      </div>`;
+  }
+
+  document.getElementById('center-panel').innerHTML = `
+    <div style="margin-bottom:4px">
+      <button class="back-to-home-btn" onclick="exitComparePeople()">&larr; Back to Overview</button>
+    </div>
+    <div>
+      <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px">Compare two people</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">See the classes two classmates share — same subject and same section.</p>
+    </div>
+    ${pickers}
+    ${body}
+  `;
+}
+
+// Desktop right panel mirror of the shared-class list.
+function renderRosterComparePeople() {
+  document.getElementById('roster-title').textContent = 'Shared';
+  const [p1, p2] = comparePeople;
+  const list = document.getElementById('roster-list');
+  if (!p1 || !p2) {
+    list.innerHTML = `<div class="roster-empty">Pick two people to see shared classes</div>`;
+    return;
+  }
+  const shared = sharedClasses(p1, p2);
+  if (shared.length === 0) {
+    list.innerHTML = `<div class="roster-empty">No classes in the same section</div>`;
+    return;
+  }
+  let html = `<div style="font-size:10px;font-weight:700;color:var(--muted);padding:8px 6px 4px;text-transform:uppercase;letter-spacing:0.4px">${shared.length} shared class${shared.length !== 1 ? 'es' : ''}</div>`;
+  shared.sort((a,b) => a.a.localeCompare(b.a)).forEach(c => {
+    const co = courseObj(c.a);
+    const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
+    html += `<div class="roster-item" onclick="toggleSubject('${c.a}', false)">
+      <div class="r-sec ${secClass(c.s)}">${c.s}</div>
+      <div>
+        <div class="r-name" style="color:${col}">${c.a}</div>
+        <div class="r-roll">${co ? co.full.substring(0,28) + '…' : ''}</div>
+      </div>
+    </div>`;
+  });
+  list.innerHTML = html;
+}
+
+// ─────────────────────────────────────────────
 // MAIN RENDER
 // ─────────────────────────────────────────────
 function render() {
   updateLeftHighlights();
-  if (selectedSubjects.length === 0) {
+  updatePeopleToggle();
+  if (comparePeopleMode) {
+    renderComparePeople();
+    renderRosterComparePeople();
+  } else if (selectedSubjects.length === 0) {
     renderDefault();
     renderRosterDefault();
   } else if (selectedSubjects.length === 1) {
@@ -1986,7 +2260,7 @@ document.addEventListener('touchstart', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (document.getElementById('student-modal').classList.contains('open')) closeModalBtn();
-    else if (selectedSubjects.length || activePerson) history.back();
+    else if (selectedSubjects.length || activePerson || comparePeopleMode) history.back();
   }
 });
 
@@ -2042,6 +2316,9 @@ if (saved) {
   selectedSubjects = saved.selectedSubjects || [];
   activeTab        = saved.activeTab || 'center';
   compareMode      = !!saved.compareMode && selectedSubjects.length > 0;
+  comparePeople    = Array.isArray(saved.comparePeople) ? [...saved.comparePeople] : [null, null];
+  while (comparePeople.length < 2) comparePeople.push(null);
+  comparePeopleMode = !!saved.comparePeopleMode;
   document.getElementById('person-select').value = activePerson || '';
   // We don't auto-reopen a student sheet on a fresh load.
   modalStudent = null;
