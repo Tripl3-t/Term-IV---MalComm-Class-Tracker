@@ -2,2338 +2,1688 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Malcomm — Term V Class Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<title>Term IV — Class Finder</title>
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style>
 :root {
-  /* Vibrant & Sophisticated HSL Colors */
-  --navy: #0f172a;        /* Deep Slate 900 */
-  --navy-light: #f1f5f9;  /* Slate 100 */
-  --navy-mid: #cbd5e1;    /* Slate 300 */
+  /* Google Material 3 Expressive Light Tokens */
+  --md-primary: #006a60;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #74f8e5;
+  --md-on-primary-container: #00201c;
   
-  --teal: #0d9488;        /* Teal 600 */
-  --teal-light: #f0fdfa;  /* Teal 50 */
-  --teal-mid: #99f6e4;    /* Teal 200 */
+  --md-surface: #f8fafc;
+  --md-surface-dim: #f1f5f9;
+  --md-surface-bright: #ffffff;
+  --md-surface-card: #ffffff;
+  --md-surface-card-subtle: #f8fafc;
+  --md-surface-high: #f1f5f9;
   
-  --orange: #ea580c;      /* Orange 600 */
-  --orange-light: #fff7ed;/* Orange 50 */
-  --orange-mid: #fed7aa;  /* Orange 200 */
+  --md-text: #0f172a;
+  --md-text-muted: #64748b;
+  --md-outline: #cbd5e1;
+  --md-outline-variant: #e2e8f0;
+
+  --sec-a-bg: #dbeafe;
+  --sec-a-text: #1e40af;
+  --sec-a-border: #bfdbfe;
+
+  --sec-b-bg: #f3e8ff;
+  --sec-b-text: #6b21a8;
+  --sec-b-border: #e9d5ff;
+
+  --radius-xs: 6px;
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-full: 9999px;
+
+  --shadow-1: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-2: 0 4px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.03);
+  --shadow-3: 0 12px 28px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.05);
+
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --anim-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.dark-theme {
+  --md-primary: #53dbca;
+  --md-on-primary: #003731;
+  --md-primary-container: #005048;
+  --md-on-primary-container: #74f8e5;
   
-  --ms: #7c3aed;          /* Violet 600 */
-  --ms-light: #f5f3ff;    /* Violet 50 */
-  --ms-mid: #ddd6fe;      /* Violet 200 */
+  --md-surface: #0a0f1d;
+  --md-surface-dim: #060913;
+  --md-surface-bright: #151d30;
+  --md-surface-card: #151d30;
+  --md-surface-card-subtle: #1a243b;
+  --md-surface-high: #24304d;
   
-  --grey: #f8fafc;        /* Slate 50 */
-  --border: #e2e8f0;      /* Slate 200 */
-  --text: #0f172a;        /* Slate 900 */
-  --muted: #64748b;       /* Slate 500 */
-  
-  /* Section Palette */
-  --sec-a: #3b82f6;       /* Blue 500 */
-  --sec-b: #a855f7;       /* Purple 500 */
-  --sec-c: #10b981;       /* Emerald 500 */
-  --sec-d: #f43f5e;       /* Rose 500 */
-  
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --md-text: #f8fafc;
+  --md-text-muted: #94a3b8;
+  --md-outline: #334155;
+  --md-outline-variant: #1e293b;
+
+  --sec-a-bg: #1e3a8a;
+  --sec-a-text: #93c5fd;
+  --sec-a-border: #1d4ed8;
+
+  --sec-b-bg: #581c87;
+  --sec-b-text: #d8b4fe;
+  --sec-b-border: #7e22ce;
+
+  --shadow-1: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-2: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-3: 0 12px 28px rgba(0,0,0,0.6);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background: var(--grey);
-  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--md-surface);
+  color: var(--md-text);
   height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ── HEADER ── */
 header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #fff;
-  padding: 14px 24px;
+  background: var(--md-surface-bright);
+  border-bottom: 1px solid var(--md-outline-variant);
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  box-shadow: var(--shadow-md);
+  z-index: 10;
+  box-shadow: var(--shadow-1);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  height: 36px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+  transition: transform 0.2s var(--anim-ease);
+}
+@media (max-width: 380px) {
+  .brand-logo {
+    height: 30px;
+    max-width: 90px;
+  }
+}
+.brand-title {
+  display: flex;
+  flex-direction: column;
+}
+.brand-title h1 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--md-text);
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.brand-pill {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+.brand-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--md-text-muted);
+  margin-top: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-header h1 { 
-  font-family: 'Outfit', sans-serif;
-  font-size: 18px; 
-  font-weight: 700; 
-  letter-spacing: -0.3px; 
-  background: linear-gradient(to right, #ffffff, #cbd5e1);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-header p  { font-size: 12px; color: #94a3b8; margin-top: 2px; }
-.header-tip {
-  font-size: 11px;
-  background: rgba(255,255,255,0.08);
-  padding: 6px 14px;
-  border-radius: 20px;
-  color: #e2e8f0;
-  white-space: nowrap;
-  flex-shrink: 0;
-  border: 1px solid rgba(255,255,255,0.05);
-  font-weight: 500;
 }
 
-/* ── MAIN LAYOUT ── */
-.layout {
+.theme-toggle-btn {
+  background: var(--md-surface-high);
+  border: 1px solid var(--md-outline-variant);
+  color: var(--md-text);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   display: flex;
-  flex: 1;
-  overflow: hidden;
-}
-
-/* ── LEFT PANEL ── */
-.left-panel {
-  width: 300px;
-  min-width: 260px;
-  background: #fff;
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.left-panel .panel-header {
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.panel-header-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-}
-.search-input, .person-select {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-  transition: all 0.2s ease;
-  background: #fff;
-  color: var(--text);
-  box-shadow: var(--shadow-sm);
-}
-.search-input:focus, .person-select:focus { 
-  border-color: var(--teal); 
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
-}
-.person-select { cursor: pointer; }
-
-.person-active-bar {
-  display: none;
   align-items: center;
-  gap: 6px;
-  background: var(--teal-light);
-  border: 1px solid var(--teal-mid);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--teal);
-}
-.person-active-bar.visible { display: flex; }
-.person-active-bar .clear-person {
-  margin-left: auto;
+  justify-content: center;
   cursor: pointer;
-  font-size: 14px;
-  color: var(--teal);
-  background: none;
-  border: none;
-  line-height: 1;
-  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.2s var(--anim-ease), background 0.2s;
 }
-.multi-hint { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.theme-toggle-btn:active {
+  transform: scale(0.9);
+}
 
-.subject-list {
-  overflow-y: auto;
-  flex: 1;
-  padding: 8px 0;
-}
-.subject-item {
-  display: flex;
-  align-items: center;
+/* ── SEARCH & FILTER BAR ── */
+.search-controls {
   padding: 10px 16px;
+  background: var(--md-surface-bright);
+  border-bottom: 1px solid var(--md-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-input-wrap .search-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 14px;
+  color: var(--md-text-muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--md-surface-high);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-full);
+  padding: 9px 16px 9px 38px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--md-text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus {
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px rgba(0, 106, 96, 0.15);
+}
+
+.member-filter-select {
+  width: 100%;
+  background: var(--md-surface-high);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--md-text);
+  outline: none;
   cursor: pointer;
-  transition: all 0.2s ease;
-  border-left: 4px solid transparent;
+  transition: all 0.2s;
+}
+.member-filter-select:focus {
+  border-color: var(--md-primary);
+}
+
+/* ── MAIN WORKSPACE ── */
+.workspace {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+
+.tab-pane {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow-y: auto;
+  padding: 14px 16px 20px;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-pane.active {
+  display: flex;
+  animation: fadeInPane 0.25s var(--anim-ease);
+}
+@keyframes fadeInPane {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── STATS ROW ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+}
+.stat-card {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-m);
+  padding: 12px;
+  box-shadow: var(--shadow-1);
+  text-align: center;
+}
+.stat-card .val {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--md-primary);
+}
+.stat-card .lbl {
+  font-size: 11px;
+  color: var(--md-text-muted);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* ── HEATMAP SECTION ── */
+.heatmap-card {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-m);
+  padding: 14px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
-.subject-item:hover { background: var(--grey); }
-.subject-item.active       { background: var(--teal-light);  border-left-color: var(--teal); }
-.subject-item.active.iw    { background: var(--orange-light); border-left-color: var(--orange); }
-.subject-item.active.ms    { background: var(--ms-light);     border-left-color: var(--ms); }
-.subject-item.multi-selected { background: #fffbeb; border-left-color: #f59e0b; }
-.subject-item.dimmed { opacity: 0.45; }
-.subject-item.person-hidden { display: none; }
-.subject-item.compare-pick { background: #fffbeb; border-left-color: #f59e0b; }
-
-.subject-dot {
-  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-  background: var(--teal);
-}
-.subject-item.iw .subject-dot { background: var(--orange); }
-.subject-item.ms .subject-dot { background: var(--ms); }
-
-.subject-name {
-  flex: 1;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.4;
-}
-.subject-badge {
-  font-size: 10px;
-  font-weight: 700;
-  background: var(--navy-light);
-  color: var(--navy);
-  border-radius: 10px;
-  padding: 2px 8px;
-  flex-shrink: 0;
-}
-.subject-item.active .subject-badge       { background: var(--teal);   color: #fff; }
-.subject-item.active.iw .subject-badge   { background: var(--orange); color: #fff; }
-.subject-item.active.ms .subject-badge   { background: var(--ms);     color: #fff; }
-
-.left-footer {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--muted);
-  flex-shrink: 0;
-  background: var(--grey);
-}
-.clear-btn {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 12px;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--muted);
-  margin-top: 6px;
-  transition: all 0.2s ease;
-  box-shadow: var(--shadow-sm);
-}
-.clear-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
-
-/* ── CENTER PANEL ── */
-.center-panel {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px;
+.heatmap-header {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+.heatmap-header h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+}
+.heatmap-scroll-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--md-outline-variant);
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Stats */
-.stats-row { display: flex; gap: 12px; flex-wrap: wrap; }
-.stat-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 14px 18px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--muted);
-  flex: 1;
-  min-width: 140px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-.stat-card strong { 
-  font-family: 'Outfit', sans-serif;
-  font-size: 22px; 
-  font-weight: 800; 
-  color: var(--navy); 
-  display: block; 
-  margin-top: 4px;
-}
-
-/* ── HEATMAP ── */
-.heatmap-container-wrapper {
-  position: relative;
+table.heatmap-table {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  white-space: nowrap;
 }
-.scroll-indicator {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--navy-light);
-  padding: 8px 14px;
-  border-radius: 8px;
-  margin-bottom: 10px;
-  border: 1px solid var(--border);
-  animation: pulse 2s infinite ease-in-out;
+table.heatmap-table th, table.heatmap-table td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--md-outline-variant);
+  border-right: 1px solid var(--md-outline-variant);
 }
-.scroll-icon {
-  font-size: 14px;
+table.heatmap-table th {
+  background: var(--md-surface-high);
+  font-family: var(--font-display);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  cursor: pointer;
 }
-@keyframes pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+table.heatmap-table th:hover {
+  background: rgba(0, 106, 96, 0.12);
 }
-.mini-heatmap-wrap {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  overflow: auto;
-  padding: 20px;
-}
-.mini-heatmap-wrap h3 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 13px; font-weight: 700; color: var(--navy);
-  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px;
-}
-.hm-col-labels {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  margin-bottom: 6px;
-  width: max-content;
-  min-width: 100%;
-}
-.hm-header-spacer {
-  width: 108px;
-  min-width: 108px;
+table.heatmap-table th.stu-col, table.heatmap-table td.stu-col {
+  text-align: left;
   position: sticky;
   left: 0;
-  background: #fff;
-  z-index: 10;
-  border-right: 2px solid var(--border);
-  margin-right: 4px;
-  height: 60px;
-}
-.hm-col-label {
-  width: 36px;
-  min-width: 36px;
-  flex-shrink: 0;
-  font-size: 10px;
+  background: var(--md-surface-card);
+  z-index: 3;
   font-weight: 700;
-  color: var(--muted);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  text-align: left;
-  height: 60px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
-  transition: color 0.15s;
 }
-.hm-col-label:hover { color: var(--teal); }
-.hm-col-label.ms-label { color: var(--ms); }
-.hm-col-label.iw-label { color: var(--orange); }
+table.heatmap-table tr:hover td {
+  background: rgba(0, 106, 96, 0.05);
+}
+.hm-cell-active {
+  font-weight: 800;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 3px 6px;
+  font-size: 11px;
+  transition: transform 0.15s;
+  display: inline-block;
+}
+.hm-cell-active:active {
+  transform: scale(0.92);
+}
+.hm-cell-active.sec-A {
+  background: var(--sec-a-bg);
+  color: var(--sec-a-text);
+  border: 1px solid var(--sec-a-border);
+}
+.hm-cell-active.sec-B {
+  background: var(--sec-b-bg);
+  color: var(--sec-b-text);
+  border: 1px solid var(--sec-b-border);
+}
 
-.mini-heatmap {
+/* ── COURSE CARDS ── */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.course-card {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s var(--anim-ease), box-shadow 0.2s var(--anim-ease);
+}
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+.cc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cc-abbr {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--md-primary);
+}
+.cc-type-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+.cc-type-badge.elective {
+  background: var(--sec-a-bg);
+  color: var(--sec-a-text);
+}
+.cc-type-badge.iw {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.cc-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--md-text);
+  line-height: 1.3;
+}
+.cc-prof {
+  font-size: 11.5px;
+  color: var(--md-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cc-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cc-chip {
+  background: var(--md-surface-high);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cc-chip.enrolled-badge {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* ── COMPARE TAB (MOBILE OPTIMIZED) ── */
+.compare-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.compare-picker-card {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-m);
+  padding: 16px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compare-picker-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.compare-picker-header h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+}
+.compare-picker-header p {
+  font-size: 12px;
+  color: var(--md-text-muted);
+}
+
+.compare-selectors-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cmp-picker-box {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: max-content;
-  min-width: 100%;
 }
-.hm-row { 
-  display: flex; 
-  align-items: center; 
-  gap: 4px; 
-  border-radius: 8px;
-  transition: background-color 0.15s ease;
-}
-.hm-row:hover {
-  background-color: var(--grey);
-}
-.hm-row:hover .hm-name {
-  background-color: var(--grey);
-}
-.hm-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--navy);
-  width: 108px;
-  min-width: 108px;
-  text-align: left;
-  padding: 0 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  cursor: pointer;
-  position: sticky;
-  left: 0;
-  background: #fff;
-  z-index: 5;
-  border-right: 2px solid var(--border);
-  box-shadow: 4px 0 8px -4px rgba(15, 23, 42, 0.06);
-  margin-right: 4px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  transition: all 0.15s ease;
-}
-.hm-name:hover { color: var(--teal); text-decoration: underline; }
-.hm-name.person-match { color: var(--teal); font-weight: 800; }
-
-.hm-cell {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.cmp-picker-box label {
   font-size: 11px;
+  font-weight: 800;
+  color: var(--md-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cmp-select {
+  width: 100%;
+  background: var(--md-surface-high);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-s);
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 700;
+  color: var(--md-text);
+  outline: none;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  background: transparent;
-  border: 1px solid #f1f5f9;
-  box-shadow: none;
-  color: transparent;
+  transition: border-color 0.2s;
 }
-.hm-cell.e {
-  background: linear-gradient(135deg, var(--teal) 0%, #0f766e 100%);
-  color: #fff;
-  border: none;
-  box-shadow: 0 2px 4px rgba(13, 148, 136, 0.2);
+.cmp-select:focus {
+  border-color: var(--md-primary);
 }
-.hm-cell.iw {
-  background: linear-gradient(135deg, var(--orange) 0%, #c2410c 100%);
-  color: #fff;
-  border: none;
-  box-shadow: 0 2px 4px rgba(249, 115, 22, 0.2);
-}
-.hm-cell.ms {
-  background: linear-gradient(135deg, var(--ms) 0%, #6d28d9 100%);
-  color: #fff;
-  border: none;
-  box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
-}
-.hm-cell:not(.e):not(.iw):not(.ms) {
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  color: transparent;
-}
-.hm-cell:hover {
-  transform: translateY(-2px) scale(1.18);
-  box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.25);
-  z-index: 10;
-}
-.hm-cell.faded { opacity: 0.18; }
 
-.back-to-home-btn {
-  background: var(--teal-light);
-  border: 1px solid var(--teal-mid);
-  color: var(--teal);
-  padding: 8px 16px;
-  border-radius: 8px;
+.cmp-swap-btn {
+  align-self: center;
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline);
+  color: var(--md-primary);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
   font-family: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.2s ease;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 12px;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.2s var(--anim-ease), background 0.2s;
 }
-.back-to-home-btn:hover {
-  background: var(--teal);
-  color: #fff;
-  border-color: var(--teal);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+.cmp-swap-btn:active {
+  transform: scale(0.92) rotate(180deg);
 }
 
-/* ── SUBJECT TITLE BAR ── */
-.subject-title-bar {
-  background: #fff;
-  border-radius: 16px;
-  padding: 20px 24px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
+.compare-results-wrap {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  border-left: 6px solid var(--teal);
+  flex-direction: column;
+  gap: 12px;
 }
-.subject-title-bar.iw-subject { border-left-color: var(--orange); }
-.subject-title-bar.ms-subject { border-left-color: var(--ms); }
-.subject-title-bar .stb-left h2 { font-family: 'Outfit', sans-serif; font-size: 19px; font-weight: 800; color: var(--navy); }
-.subject-title-bar .stb-left p  { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.iw-badge {
-  background: var(--orange-light); color: var(--orange);
-  font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 12px; flex-shrink: 0;
-  border: 1px solid var(--orange-mid);
-}
-.ms-badge {
-  background: var(--ms-light); color: var(--ms);
-  font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 12px; flex-shrink: 0;
-  border: 1px solid var(--ms-mid);
-}
-.enrolled-count {
-  font-family: 'Outfit', sans-serif;
-  font-size: 32px; font-weight: 800; color: var(--teal);
-  flex-shrink: 0; line-height: 1; text-align: center;
-}
-.enrolled-count span { font-size: 11px; font-weight: 500; color: var(--muted); display: block; margin-top: 2px; }
 
-/* ── SECTION CARDS ── */
-.section-grid { display: flex; gap: 14px; flex-wrap: wrap; }
-.section-card {
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  padding: 16px 20px;
-  flex: 1;
-  min-width: 200px;
+.compare-card-group {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-m);
+  padding: 14px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.section-card h3 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 13px; font-weight: 700; margin-bottom: 12px;
-  display: flex; align-items: center; gap: 8px;
+.compare-card-group h4 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compare-item-row {
+  background: var(--md-surface-card-subtle);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-s);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.compare-item-row:hover {
+  background: var(--md-surface-high);
+}
+.cir-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.cir-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--md-text);
+}
+.cir-prof {
+  font-size: 11px;
+  color: var(--md-text-muted);
+}
+.cir-badge-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
 }
 .sec-pill {
-  font-size: 11px; font-weight: 700; padding: 2px 10px;
-  border-radius: 20px; color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
 }
-.sec-A { background: var(--sec-a); }
-.sec-B { background: var(--sec-b); }
-.sec-C { background: var(--sec-c); }
-.sec-D { background: var(--sec-d); }
-
-.student-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  background: var(--navy-light); color: var(--navy);
-  border-radius: 12px; padding: 6px 14px;
-  font-size: 11px; font-weight: 600; margin: 4px;
-  cursor: pointer; transition: all 0.2s ease;
-  border: 1px solid transparent;
+.sec-pill.sec-A {
+  background: var(--sec-a-bg);
+  color: var(--sec-a-text);
 }
-.student-chip:hover { 
-  background: var(--teal-light); 
-  color: var(--teal); 
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-.student-chip.highlighted { 
-  background: var(--teal); 
-  color: #fff; 
-  box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.2);
-}
-.student-chip.person-self {
-  background: var(--navy); color: #fff;
-  border-color: var(--teal-mid);
+.sec-pill.sec-B {
+  background: var(--sec-b-bg);
+  color: var(--sec-b-text);
 }
 
-/* ── INTERSECTION ── */
-.intersection-bar {
-  background: #fffbeb;
-  border: 1px solid #fcd34d;
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 13px;
-  color: #78350f;
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
-}
-
-/* ── STUDENT MODAL & BOTTOM SHEET ── */
-@keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes sheetSlideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-.student-modal {
-  display: none; position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 200; align-items: center; justify-content: center;
-  transition: opacity 0.25s ease;
-}
-.student-modal.open { display: flex; }
-.modal-card {
-  background: #fff; border-radius: 16px;
-  box-shadow: var(--shadow-lg);
-  padding: 28px; width: 460px; max-width: 95vw;
-  max-height: 80vh; overflow-y: auto; position: relative;
-  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.modal-drag-handle { display: none; }
-.modal-card h2 { font-family: 'Outfit', sans-serif; font-size: 19px; font-weight: 800; color: var(--navy); }
-.modal-card .modal-roll { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
-.modal-card .course-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px;
-}
-.modal-card .course-row:last-child { border-bottom: none; }
-.modal-close {
-  position: absolute; top: 20px; right: 20px;
-  background: var(--navy-light); border: none; font-size: 14px;
-  cursor: pointer; color: var(--muted); width: 28px; height: 28px;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s ease;
-}
-.modal-close:hover { color: var(--text); background: var(--border); }
-
-/* ── RIGHT PANEL ── */
-.right-panel {
-  width: 240px; min-width: 200px;
-  background: #fff; border-left: 1px solid var(--border);
-  display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
-}
-.right-panel .panel-header {
-  padding: 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
-}
-.right-panel .panel-header h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 12px; font-weight: 700; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.8px;
-}
-.roster-list { overflow-y: auto; flex: 1; padding: 10px 12px; }
-.roster-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px; border-radius: 8px;
-  cursor: pointer; transition: all 0.2s ease;
-}
-.roster-item:hover { background: var(--grey); }
-.roster-item.highlighted { background: var(--teal-light); }
-.roster-item.person-self { background: var(--ms-light); }
-.roster-item .r-name { font-size: 12px; font-weight: 600; color: var(--navy); flex: 1; }
-.roster-item .r-roll { font-size: 10px; color: var(--muted); }
-.roster-item .r-sec { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; color: #fff; }
-.roster-empty { padding: 20px; font-size: 12px; color: var(--muted); text-align: center; }
-
-/* ── SECTION HEADER ── */
-.section-heading {
-  font-family: 'Outfit', sans-serif;
-  font-size: 11px; font-weight: 700; color: var(--navy);
-  text-transform: uppercase; letter-spacing: 0.8px;
-  margin-bottom: 10px;
-}
-
-/* ── LEGEND ── */
-.legend-row {
-  display: flex; gap: 16px; flex-wrap: wrap;
-  font-size: 11px; color: var(--muted); align-items: center;
-  background: #fff; border-radius: 12px;
-  padding: 12px 16px; box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-}
-.legend-row strong { color: var(--navy); font-size: 12px; }
-.leg { display: flex; align-items: center; gap: 6px; font-weight: 500; }
-.leg-dot { width: 14px; height: 14px; border-radius: 4px; }
-
-/* Scrollbars */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--border); }
-
-/* Tooltip */
-#tooltip {
-  position: fixed; background: var(--navy); color: #fff;
-  padding: 8px 12px; border-radius: 8px; font-size: 11px;
-  pointer-events: none; display: none; z-index: 200;
-  max-width: 240px; line-height: 1.5;
-  box-shadow: var(--shadow-lg);
-  font-family: inherit;
-}
-
-/* ── MOBILE TAB BAR ── */
-.mobile-tab-bar {
-  display: none;
-  position: fixed;
-  bottom: 16px; 
-  left: 16px; 
-  right: 16px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 20px;
-  z-index: 100;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
-  overflow: hidden;
-}
-.mobile-tab-bar .tab-btns {
+/* ── DIRECTORY TAB ── */
+.directory-section {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-m);
+  padding: 16px;
   display: flex;
-  padding: 6px 8px;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-1);
 }
-.mobile-tab-bar .tab-btn {
+.directory-section h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dir-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--md-surface-card-subtle);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-s);
+  gap: 10px;
+}
+.dir-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   flex: 1;
+}
+.dir-title {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.dir-sub {
+  font-size: 11px;
+  color: var(--md-text-muted);
+}
+
+.btn-pill {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-pill:active {
+  transform: scale(0.94);
+}
+
+/* ── BOTTOM NAVIGATION (MOBILE FIRST) ── */
+nav.bottom-nav {
+  background: var(--md-surface-bright);
+  border-top: 1px solid var(--md-outline-variant);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+  flex-shrink: 0;
+  z-index: 20;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+}
+.nav-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 8px 4px 6px;
+  gap: 2px;
+  color: var(--md-text-muted);
   background: none;
   border: none;
   cursor: pointer;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--muted);
-  gap: 4px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 12px;
-  -webkit-tap-highlight-color: transparent;
-  position: relative;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  transition: color 0.2s, background 0.2s;
 }
-.mobile-tab-bar .tab-btn .tab-icon {
+.nav-btn .nav-icon {
   font-size: 18px;
-  line-height: 1;
-  transition: transform 0.2s ease;
 }
-.mobile-tab-bar .tab-btn.active {
-  color: var(--teal);
-  background: rgba(13, 148, 136, 0.08);
-}
-.mobile-tab-bar .tab-btn.active .tab-icon {
-  transform: translateY(-2px) scale(1.1);
-}
-.mobile-tab-bar .tab-btn:active {
-  transform: scale(0.92);
-}
-.mobile-tab-bar .tab-btn .tab-badge {
-  background: var(--teal);
-  color: #fff;
-  font-size: 9px;
-  font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 10px;
-  min-width: 16px;
-  text-align: center;
+.nav-btn.active {
+  color: var(--md-primary);
+  background: var(--md-primary-container);
 }
 
-/* ── BACK BUTTON (mobile) ── */
-.mobile-back-btn {
+/* ── MODALS / BOTTOM SHEETS ── */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
   display: none;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  color: var(--teal);
-  font-size: 13px;
-  font-weight: 700;
-  padding: 12px 16px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--border);
-  width: 100%;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ────────────────────────────────────────────
-   RESPONSIVE — tablet ≤ 900px
-   ──────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .right-panel { display: none; }
-  .header-tip { display: none; }
-  .left-panel { width: 250px; min-width: 220px; }
-}
-
-/* ────────────────────────────────────────────
-   RESPONSIVE — mobile ≤ 640px
-   ──────────────────────────────────────────── */
-@media (max-width: 640px) {
-  body { height: auto; overflow: auto; }
-
-  header {
-    padding: 12px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 110;
-  }
-  header h1 { font-size: 16px; }
-  header p  { font-size: 11px; }
-
-  .layout {
-    flex-direction: column;
-    overflow: visible;
-    flex: none;
-    min-height: calc(100vh - 48px);
-    padding-bottom: 100px; /* space for floating bottom tab bar */
-  }
-
-  /* All panels stacked, shown/hidden by tab */
-  .left-panel,
-  .center-panel,
-  .right-panel {
-    display: none;
-    width: 100%;
-    min-width: unset;
-    border: none;
-    overflow: visible;
-    height: auto;
-    flex: none;
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .left-panel.mobile-active,
-  .center-panel.mobile-active,
-  .right-panel.mobile-active {
-    display: flex;
-    animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .left-panel.mobile-active {
-    flex-direction: column;
-    max-height: calc(100vh - 160px);
-    overflow: hidden;
-  }
-
-  .center-panel.mobile-active {
-    flex-direction: column;
-    padding: 16px 14px 20px;
-    gap: 16px;
-  }
-
-  .right-panel.mobile-active {
-    flex-direction: column;
-    max-height: calc(100vh - 160px);
-    overflow: hidden;
-  }
-
-  .mobile-tab-bar { display: block; }
-  .mobile-back-btn { display: flex; }
-
-  /* Stats row: 2×2 grid */
-  .stats-row { gap: 8px; }
-  .stat-card { min-width: calc(50% - 4px); padding: 12px 14px; }
-  .stat-card strong { font-size: 20px; }
-
-  /* Heatmap improvements on mobile */
-  .mini-heatmap-wrap { padding: 14px; border-radius: 12px; }
-  .hm-col-label { width: 34px; min-width: 34px; height: 50px; font-size: 8px; }
-  .hm-header-spacer { width: 96px; min-width: 96px; height: 50px; margin-right: 2px; }
-  .hm-cell { width: 34px; min-width: 34px; height: 34px; font-size: 10px; border-radius: 6px; }
-  .hm-col-labels { gap: 2px; }
-  .hm-row { gap: 2px; }
-  .hm-name { width: 96px; min-width: 96px; font-size: 11px; height: 34px; margin-right: 2px; }
-
-  /* Subject title bar: wrap */
-  .subject-title-bar {
-    flex-direction: column;
-    padding: 16px;
-    gap: 12px;
-    border-radius: 12px;
-  }
-  .subject-title-bar .stb-left h2 { font-size: 16px; }
-
-  /* Section cards: single column */
-  .section-card { min-width: 100%; border-radius: 12px; }
-
-  /* Modal bottom-sheet */
-  .student-modal.open {
-    align-items: flex-end;
-  }
-  .modal-card {
-    width: 100%;
-    max-width: 100%;
-    border-radius: 24px 24px 0 0;
-    padding: 24px 20px;
-    max-height: 85vh;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: 0;
-    box-shadow: 0 -10px 25px -5px rgba(15, 23, 42, 0.15);
-    animation: sheetSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .modal-drag-handle {
-    display: block;
-    width: 40px;
-    height: 4px;
-    background: #cbd5e1;
-    border-radius: 2px;
-    margin: -8px auto 16px;
-  }
-  .modal-close {
-    top: 16px; right: 16px;
-  }
-
-  /* Legend */
-  .legend-row { gap: 10px; padding: 10px 12px; border-radius: 10px; }
-
-  /* Multi-hint */
-  .multi-hint { display: none; }
-
-  /* Panel header */
-  .left-panel .panel-header { padding: 12px 14px; }
-  .left-footer { padding: 10px 14px; }
-}
-
-/* ── TOUCH-FRIENDLY ADJUSTMENTS ── */
-@media (hover: none) and (pointer: coarse) {
-  .subject-item { padding: 13px 16px; }
-  .roster-item { padding: 10px 12px; }
-  .student-chip { padding: 8px 16px; margin: 4px; }
-  .hm-cell:hover { transform: none; box-shadow: none; }
-}  /* Legend */
-  .legend-row { gap: 10px; padding: 10px 12px; }
-
-  /* Multi-hint */
-  .multi-hint { display: none; }
-
-  /* Panel header */
-  .left-panel .panel-header { padding: 10px 12px 8px; }
-  .left-footer { padding: 8px 12px; }
-}
-
-/* ── TOUCH-FRIENDLY ADJUSTMENTS ── */
-@media (hover: none) and (pointer: coarse) {
-  .subject-item { padding: 11px 14px; }
-  .roster-item { padding: 9px 8px; }
-  .student-chip { padding: 7px 14px; }
-  .hm-cell:hover { transform: none; }
-}
-
-/* ── COMPARE MODE ── */
-.compare-toggle {
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  gap: 6px;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.25s var(--anim-ease);
+}
+@media (min-width: 640px) {
+  .modal-overlay { align-items: center; padding: 20px; }
+}
+.modal-overlay.open {
+  display: flex;
+  opacity: 1;
+}
+
+.bottom-sheet {
+  background: var(--md-surface-bright);
+  border-top-left-radius: var(--radius-l);
+  border-top-right-radius: var(--radius-l);
   width: 100%;
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: var(--shadow-sm);
-  -webkit-tap-highlight-color: transparent;
+  max-width: 580px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-3);
+  transform: translateY(100%);
+  transition: transform 0.32s var(--anim-ease);
+  -webkit-overflow-scrolling: touch;
 }
-.compare-toggle:hover { border-color: #f59e0b; color: #b45309; }
-.compare-toggle.active {
-  background: #fffbeb;
-  border-color: #f59e0b;
-  color: #b45309;
+@media (min-width: 640px) {
+  .bottom-sheet {
+    border-radius: var(--radius-l);
+    transform: translateY(15px);
+  }
 }
-.compare-toggle .compare-toggle-dot {
-  width: 8px; height: 8px; border-radius: 2px;
-  background: #cbd5e1;
+.modal-overlay.open .bottom-sheet {
+  transform: translateY(0);
 }
-.compare-toggle.active .compare-toggle-dot { background: #f59e0b; }
 
-/* Sticky compare bar (mobile, floats above tab bar) */
-.compare-bar {
-  display: none;
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 84px;
-  z-index: 105;
-  align-items: center;
+.sheet-drag-handle {
+  width: 38px;
+  height: 4px;
+  background: var(--md-outline);
+  border-radius: 2px;
+  margin: 0 auto 6px;
+}
+
+/* Course Modal Prioritized Section */
+.malcomm-enrolled-section {
+  background: var(--md-surface-card-subtle);
+  border: 1.5px solid var(--md-primary);
+  border-radius: var(--radius-m);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  background: var(--navy);
-  color: #fff;
-  border-radius: 14px;
-  padding: 10px 14px;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
-  font-size: 12px;
-  font-weight: 600;
 }
-.compare-bar.visible { display: flex; }
-.compare-bar .compare-bar-count {
-  background: #f59e0b;
-  color: #1f1300;
-  border-radius: 10px;
-  padding: 2px 9px;
+.malcomm-enrolled-section .me-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.malcomm-enrolled-section .me-header h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
   font-weight: 800;
-  font-size: 11px;
+  color: var(--md-primary);
 }
-.compare-bar .compare-bar-label { flex: 1; }
-.compare-bar .compare-bar-btn {
-  background: rgba(255,255,255,0.12);
-  border: none;
-  color: #fff;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.compare-bar .compare-bar-btn.view { background: var(--teal); }
 
-/* ── EXIT TOAST ── */
-.exit-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 96px;
-  transform: translateX(-50%) translateY(20px);
-  background: rgba(15, 23, 42, 0.94);
-  color: #fff;
+.sec-enrolled-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sec-group-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--md-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.member-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.member-chip {
+  background: var(--md-surface-card);
+  border: 1px solid var(--md-outline);
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.member-chip:active {
+  transform: scale(0.92);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.modal-info-block {
+  background: var(--md-surface-card-subtle);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-s);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.modal-info-block strong {
+  color: var(--md-text);
+  font-size: 12.5px;
+}
+
+.modal-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--md-surface-high);
+  border: 1px solid var(--md-outline-variant);
+  color: var(--md-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 8px;
+  transition: all 0.15s;
+}
+.modal-back-btn:active {
+  transform: scale(0.95);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* Toast */
+.toast-notice {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #ffffff;
   padding: 10px 18px;
-  border-radius: 20px;
-  z-index: 300;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: var(--shadow-2);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  box-shadow: var(--shadow-lg);
+  transition: all 0.25s var(--anim-ease);
+  z-index: 200;
 }
-.exit-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ── DRAGGABLE BOTTOM SHEET ── */
-.modal-card.dragging { transition: none !important; }
-/* enlarge the touch target for the drag handle without changing its look */
-@media (max-width: 640px) {
-  .modal-drag-handle {
-    touch-action: none;
-    box-sizing: content-box;
-    padding: 12px 0;
-    margin: -20px auto 8px;
-    background-clip: content-box;
-  }
-}
-
-/* ── COMPARE TWO PEOPLE ── */
-.compare-people-pickers {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  padding: 16px;
-}
-.cp-picker { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.cp-picker label {
-  font-size: 11px; font-weight: 700; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.6px;
-}
-.cp-swap {
-  flex-shrink: 0;
-  width: 42px; height: 38px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--grey);
-  color: var(--muted);
-  font-size: 16px; font-weight: 700; cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: var(--shadow-sm);
-  -webkit-tap-highlight-color: transparent;
-}
-.cp-swap:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
-.cp-swap:active { transform: scale(0.92); }
-
-.cp-result-card {
-  background: #fff; border-radius: 14px; box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border); padding: 4px 18px;
-}
-.cp-empty {
-  background: #fff; border-radius: 14px; box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  padding: 32px 20px; text-align: center; color: var(--muted); font-size: 13px;
-  line-height: 1.6;
-}
-.cp-empty .cp-empty-icon { font-size: 34px; display: block; margin-bottom: 10px; }
-.cp-empty strong { color: var(--navy); }
-
-@media (max-width: 640px) {
-  .compare-people-pickers {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 14px;
-    border-radius: 12px;
-  }
-  .cp-swap { width: 100%; height: 34px; }
-  .cp-result-card { border-radius: 12px; }
+.toast-notice.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>Term IV — Class Finder</h1>
-    <p>IIM Kashipur · MBA 2025–27 · 24 Students · 23 Courses</p>
+  <div class="header-brand">
+    <img src="LOGO.png" onerror="this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEdCAYAAACc3dYjAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAD2EAAA9hAag/p2kAAEsHSURBVHhe7d0HeBTV2gfwV2pooddAqAFCR0oIvVfp3UKxwkWv5bsqNmzXclWwgSKoIL33ohRBadISekdAkd5RINRv/4dZDJGE3Tmzu7M7/59PHsgQYXdn5sx73nPOe+4JyxB2Q4iIiIjIMVIZvxIRERGRQzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIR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RDDhPp6SWw+OZODvwZAdtjb78MMPLS1DcTd4L3jAYTssrK5HUFwmuozahQYb5SNQxHt2f+HnU1qMhIcevhCEIODDFwI7VC/YvmO7yshu2bxFLXbAcfycPwMWnC9sBffG62+oreDwYL/b+XPDecR7RyYIw9Q6Q4Qk0qZ1GzXnEfume3Me3D+HCgCoe7n0p6XqewputgwAh7/b3tUolnc1ajf3vvQEGglc0EghL/7xR/WwJvN6t84rrV2NRYQrAEy4nKA2oPcUAiP0xpYuXRrwQLyrK2CLLpZN6tWvr3r3lxMSjD+5O3ewsX3HDtd7WSKj598cun/6gShp2aKVZM+RXV1z+AJ3rzQ57lWMSX8mueMp8eb/wc9i+7f06dPJvLnz5fXBv9giY4GHCj5j96/IgCEoyps3r5p3milzJkmfLr0UiCjgug4jVNCYOUtmyZkjpwoM3J/7naQUAOLPkGXAfsjDhw9XK5h9sRuBJ/Aa3UEeAl9kBBEY41d8YR5qnjx5VIYQ12Li94xzivsSwTyyeWj7/jj0h5r3uu/XfXLs+LFbWRF84X0HAt4jams+9NBDro5TZxWEejolBJ9N+rD0ajrBp599qrWyn0SKFy8uT/Z7UsqWK6synZ62A+4h47HjxqosrBPn9oYiWwaAREREROQ7XAVMRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIih2EASEREROQwDACJiIiIHIYBIBEREZHDMAAkIiIichgGgEREREQOwwCQiIiIyGEYABIRERE5DANAIiIiIodhAEhERETkMAwAiYiIiByGASARERGRwzAAJCIiInIYBoBEREREDsMAkIiIiMhhGAASEREROQwDQCIiIiKHYQBIRERE5DAMAImIiIgchgEgERERkcMwACQiIiJyGAaARERERA7DAJCIiIjIYRgAEhERETkMA0AiIiIiRxH5f27nC1bdCWEVAAAAAElFTkSuQmCC'" class="brand-logo" alt="Malcomm">
+    <div class="brand-title">
+      <h1>Malcomm Tracker <span class="brand-pill">Term V</span></h1>
+      <span class="brand-subtitle">IIM Kashipur · 26 Members</span>
+    </div>
   </div>
-  <div class="header-tip">Click subject · Ctrl+Click to compare · Select your name to personalise</div>
+  <div class="header-actions">
+    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+  </div>
 </header>
 
-<div class="layout">
+<div class="workspace">
 
-  <!-- LEFT: Subject List -->
-  <div class="left-panel" id="left-panel">
-    <button class="mobile-back-btn" id="back-to-center" onclick="mobileShowTab('center')" style="display:none">&#8592; Back to Overview</button>
-    <div class="panel-header">
-      <div class="panel-header-label">Filter by person</div>
-      <select class="person-select" id="person-select" onchange="onPersonChange()">
-        <option value="">— Everyone —</option>
-      </select>
-      <div class="person-active-bar" id="person-active-bar">
-        <span id="person-active-name"></span>
-        <button class="clear-person" onclick="clearPerson()" title="Clear">&#10005;</button>
+  <!-- TAB 1: OVERVIEW & HEATMAP -->
+  <div class="tab-pane active" id="pane-overview">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="val">26</div>
+        <div class="lbl">Malcomm Members</div>
       </div>
-      <div class="panel-header-label" style="margin-top:4px">Subjects</div>
-      <input class="search-input" id="subject-search" placeholder="Search subject…" oninput="filterSubjectList()">
-      <button class="compare-toggle" id="compare-toggle" onclick="toggleCompareMode()">
-        <span class="compare-toggle-dot"></span>
-        <span id="compare-toggle-label">Compare subjects</span>
-      </button>
-      <div class="multi-hint">Tap Compare, or long-press a subject, to compare multiple</div>
-      <button class="compare-toggle" id="people-compare-toggle" onclick="togglePeopleCompare()">
-        <span class="compare-toggle-dot"></span>
-        <span id="people-compare-label">Compare two people</span>
-      </button>
+      <div class="stat-card">
+        <div class="val">24</div>
+        <div class="lbl">Term V Courses</div>
+      </div>
+      <div class="stat-card">
+        <div class="val">DM</div>
+        <div class="lbl">Top Elective (14)</div>
+      </div>
+      <div class="stat-card">
+        <div class="val">121</div>
+        <div class="lbl">Total Enrolled</div>
+      </div>
     </div>
-    <div class="subject-list" id="subject-list"></div>
-    <div class="left-footer">
-      <div id="selection-info">No subject selected</div>
-      <button class="clear-btn" onclick="clearSelection()">Clear selection</button>
+
+    <div class="heatmap-card">
+      <div class="heatmap-header">
+        <h3>Enrollment Heatmap</h3>
+        <span style="font-size:11px;color:var(--md-text-muted);font-weight:600">Swipe &amp; tap any cell</span>
+      </div>
+      <div class="heatmap-scroll-wrap">
+        <table class="heatmap-table" id="heatmap-table">
+          <!-- Rendered dynamically -->
+        </table>
+      </div>
     </div>
   </div>
 
-  <!-- CENTER -->
-  <div class="center-panel mobile-active" id="center-panel"></div>
-
-  <!-- RIGHT: Roster (desktop only) -->
-  <div class="right-panel" id="right-panel">
-    <div class="panel-header">
-      <h2 id="roster-title">Roster</h2>
+  <!-- TAB 2: COURSES DIRECTORY -->
+  <div class="tab-pane" id="pane-courses">
+    <div class="search-controls">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="course-search-input" placeholder="Search course, professor, or GC code..." oninput="onCourseSearch()">
+      </div>
+      <select class="member-filter-select" id="course-member-filter" onchange="onMemberFilterChange()">
+        <option value="">All Malcomm Courses (24)</option>
+        <!-- Populated dynamically with 26 members -->
+      </select>
     </div>
-    <div class="roster-list" id="roster-list">
-      <div class="roster-empty">Select a subject to see enrolled students</div>
+
+    <div class="course-grid" id="course-grid-container">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- TAB 3: COMPARE MEMBERS -->
+  <div class="tab-pane" id="pane-compare">
+    <div class="compare-container">
+      <div class="compare-picker-card">
+        <div class="compare-picker-header">
+          <h3>Compare Two Malcomm Members</h3>
+          <p>Find courses you share in the exact same section.</p>
+        </div>
+        <div class="compare-selectors-stack">
+          <div class="cmp-picker-box">
+            <label>Member 1</label>
+            <select class="cmp-select" id="cmp-m1" onchange="renderCompareView()">
+              <option value="">Select Member 1...</option>
+            </select>
+          </div>
+
+          <button class="cmp-swap-btn" onclick="swapCompareMembers()" title="Swap Members">
+            <span>⇅</span> Swap Members
+          </button>
+
+          <div class="cmp-picker-box">
+            <label>Member 2</label>
+            <select class="cmp-select" id="cmp-m2" onchange="renderCompareView()">
+              <option value="">Select Member 2...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-results-wrap" id="compare-results-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: DIRECTORY -->
+  <div class="tab-pane" id="pane-directory">
+    <div class="directory-section">
+      <h3>🚀 Online Studio Zoom Links</h3>
+      <div id="dir-zoom-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <div class="directory-section">
+      <h3>📋 Google Classroom Codes Cheat Sheet</h3>
+      <div id="dir-gc-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <div class="directory-section">
+      <h3>📞 Class Representatives (CR) Roster</h3>
+      <div id="dir-cr-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <div class="directory-section">
+      <h3>🎓 Teaching Assistants &amp; Academic Associates</h3>
+      <div id="dir-ta-list" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
   </div>
 
 </div>
 
-<!-- Mobile Tab Bar -->
-<div class="mobile-tab-bar" id="mobile-tab-bar">
-  <div class="tab-btns">
-    <button class="tab-btn" id="tab-subjects" onclick="mobileShowTab('left')">
-      <span class="tab-icon">&#128218;</span>
-      Subjects
-    </button>
-    <button class="tab-btn active" id="tab-overview" onclick="mobileShowTab('center')">
-      <span class="tab-icon">&#128200;</span>
-      Overview
-    </button>
-    <button class="tab-btn" id="tab-compare" onclick="mobileShowTab('compare')">
-      <span class="tab-icon">&#128101;</span>
-      Compare
-    </button>
+<!-- BOTTOM NAVIGATION (MOBILE FIRST) -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-overview" onclick="switchTab('overview')">
+    <span class="nav-icon">📊</span> Overview
+  </button>
+  <button class="nav-btn" id="nav-courses" onclick="switchTab('courses')">
+    <span class="nav-icon">📚</span> Courses
+  </button>
+  <button class="nav-btn" id="nav-compare" onclick="switchTab('compare')">
+    <span class="nav-icon">👥</span> Compare
+  </button>
+  <button class="nav-btn" id="nav-directory" onclick="switchTab('directory')">
+    <span class="nav-icon">📁</span> Directory
+  </button>
+</nav>
+
+<!-- COURSE DETAIL BOTTOM SHEET MODAL -->
+<div class="modal-overlay" id="course-modal" onclick="closeModalOnBg(event)">
+  <div class="bottom-sheet" id="course-sheet">
+    <div class="sheet-drag-handle"></div>
+    <div id="course-modal-content"></div>
   </div>
 </div>
 
-<!-- Sticky compare bar (mobile) -->
-<div class="compare-bar" id="compare-bar">
-  <span class="compare-bar-count" id="compare-bar-count">0</span>
-  <span class="compare-bar-label">subjects to compare</span>
-  <button class="compare-bar-btn view" id="compare-bar-view" onclick="viewCompare()">View</button>
-  <button class="compare-bar-btn" onclick="clearSelection()">Clear</button>
-</div>
-
-<!-- Exit toast -->
-<div class="exit-toast" id="exit-toast">Press back again to exit</div>
-
-<!-- Student Modal -->
-<div class="student-modal" id="student-modal" onclick="closeModal(event)">
-  <div class="modal-card" id="modal-card">
-    <div class="modal-drag-handle"></div>
-    <button class="modal-close" onclick="closeModalBtn()">&#10005;</button>
-    <h2 id="modal-name"></h2>
-    <div class="modal-roll" id="modal-roll"></div>
-    <div id="modal-courses"></div>
+<!-- MEMBER DETAIL BOTTOM SHEET MODAL -->
+<div class="modal-overlay" id="member-modal" onclick="closeModalOnBg(event)">
+  <div class="bottom-sheet" id="member-sheet">
+    <div class="sheet-drag-handle"></div>
+    <div id="member-modal-content"></div>
   </div>
 </div>
 
-<div id="tooltip"></div>
+<div class="toast-notice" id="toast-el">Copied to clipboard!</div>
 
 <script>
-// ─────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────
-const COURSES = [
-  { abbr:"MS",     full:"Management Simulation",                                          iw:false, ms:true  },
-  { abbr:"CB",     full:"Consumer Behavior",                                               iw:false, ms:false },
-  { abbr:"SEM",    full:"Strategies in Emerging Market",                                   iw:false, ms:false },
-  { abbr:"CRM",    full:"Customer Relationship Management",                                iw:false, ms:false },
-  { abbr:"IW-HC",  full:"IW: Holistic Consulting (Akirah's 4-Step Methodology)",          iw:true,  ms:false },
-  { abbr:"SDM",    full:"Sales & Distribution Management",                                 iw:false, ms:false },
-  { abbr:"DV",     full:"Data Visualization",                                              iw:false, ms:false },
-  { abbr:"LM",     full:"Logistics Management",                                            iw:false, ms:false },
-  { abbr:"CSS",    full:"Corporate Sustainability Strategy",                               iw:false, ms:false },
-  { abbr:"FD",     full:"Financial Derivatives",                                           iw:false, ms:false },
-  { abbr:"RMDP",   full:"Revenue Management & Dynamic Pricing",                            iw:false, ms:false },
-  { abbr:"QMSS",   full:"Quality Management and Six Sigma",                                iw:false, ms:false },
-  { abbr:"SLM-R",  full:"Statistical Learning Models for Managers (R)",                    iw:false, ms:false },
-  { abbr:"DMV",    full:"Developing Marketing Visionaries",                                iw:false, ms:false },
-  { abbr:"CIMD",   full:"Customer Insights for Marketing Decisions",                       iw:false, ms:false },
-  { abbr:"IW-SCM", full:"IW: Supply Chain Management (End-to-End)",                       iw:true,  ms:false },
-  { abbr:"ServM",  full:"Services Management",                                             iw:false, ms:false },
-  { abbr:"CCCM",   full:"Cross Cultural Communication & Management",                       iw:false, ms:false },
-  { abbr:"CBM",    full:"Commercial Bank Management",                                      iw:false, ms:false },
-  { abbr:"EC",     full:"Ecommerce",                                                       iw:false, ms:false },
-  { abbr:"SLCM",   full:"Strategic Lean Change Management",                                iw:false, ms:false },
-  { abbr:"GenAI",  full:"Generative AI: Prompts, Agents & Strategy",                      iw:false, ms:false },
-  { abbr:"BV",     full:"Business Valuation",                                              iw:false, ms:false },
-];
+const COURSES = [{"abbr": "ADT", "full": "Application of Design Thinking", "iw": false, "ms": false, "profs": ["Prof. Kumkum Bharti"], "gcCodes": {"A": "4uamryey"}, "zoom": null, "cr": {"A": {"name": "Aryan Chopra", "phone": "9811859724", "remarks": ""}}, "taAa": {"prof": "Prof. Kumkum Bharti", "aa": "", "ta": "PhD2304_Mr. Harman Singh"}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Abishek S", "roll": "MBA25003", "sec": "A"}, {"name": "Soja", "roll": "MBA25046", "sec": "A"}, {"name": "Aswin H", "roll": "MBA25068", "sec": "A"}, {"name": "Siddhardhan", "roll": "MBA25105", "sec": "A"}, {"name": "Thufail", "roll": "MBA25110", "sec": "A"}, {"name": "Anubhav", "roll": "MBA25131", "sec": "A"}, {"name": "Motheeshwar", "roll": "MBA25158", "sec": "A"}, {"name": "Deepak", "roll": "MBA25197", "sec": "A"}, {"name": "Sandipan", "roll": "MBA25220", "sec": "A"}, {"name": "Aditya M", "roll": "MBA25247", "sec": "A"}]}, "totalMalcomm": 10}, {"abbr": "AMDA", "full": "Advanced Managerial Decision Analysis", "iw": false, "ms": false, "profs": ["Prof. Devendra K. Pathak", "Prof. Abhishek Srivastava"], "gcCodes": {"A": "m3gtnv4r"}, "zoom": null, "cr": {"A": {"name": "Haridra G", "phone": "9025701647", "remarks": "Non-Acad Member"}}, "taAa": {"prof": "Prof. Abhishek Srivastava \nProf. Devendra K. Pathak", "aa": "", "ta": "PhD2411_Mr. Satyendra Singh"}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "A S Ganesh", "roll": "MBA25001", "sec": "A"}, {"name": "Athulya", "roll": "MBAA25089", "sec": "A"}, {"name": "Hridya", "roll": "MBAA25103", "sec": "A"}, {"name": "Shija Farvin", "roll": "MBAA25136", "sec": "A"}]}, "totalMalcomm": 4}, {"abbr": "AMM", "full": "Advanced Media Marketing", "iw": false, "ms": false, "profs": ["Prof. Somnath Chakrabarti"], "gcCodes": {"A": "xf7abt6h"}, "zoom": null, "cr": {"A": {"name": "Vanshika Gupta", "phone": "7042152933", "remarks": ""}}, "taAa": {"prof": "Prof. Somnath Chakrabarti", "aa": "Ms. Nidhi", "ta": ""}, "sections": ["A"], "malcommEnrolled": {}, "totalMalcomm": 0}, {"abbr": "B2BM", "full": "Business to Business Marketing", "iw": false, "ms": false, "profs": ["Prof. Deepak Verma"], "gcCodes": {"A": "2c3w5dof"}, "zoom": null, "cr": {"A": {"name": "Arpit Kushwaha", "phone": "9328162808", "remarks": ""}}, "taAa": {"prof": "Prof. Deepak Verma", "aa": "", "ta": "PhD2402_Mr. Adarsh Mishra"}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Asma Beegam", "roll": "MBA25138", "sec": "A"}, {"name": "Basil", "roll": "MBA25141", "sec": "A"}, {"name": "Deepak", "roll": "MBA25197", "sec": "A"}, {"name": "Aditya M", "roll": "MBA25247", "sec": "A"}]}, "totalMalcomm": 4}, {"abbr": "CCL", "full": "Cross Cultural Leadership", "iw": false, "ms": false, "profs": ["Prof. Devjani Chatterjee"], "gcCodes": {"A": "igmavd7n"}, "zoom": null, "cr": {"A": {"name": "Vanshika Gupta", "phone": "7042152933", "remarks": ""}}, "taAa": {"prof": "Prof. Devjani Chatterjee", "aa": "Ms. Shirya Chanchal", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Soja", "roll": "MBA25046", "sec": "A"}, {"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}]}, "totalMalcomm": 2}, {"abbr": "DM", "full": "Digital Marketing", "iw": false, "ms": false, "profs": ["Prof. Utkarsh"], "gcCodes": {"A": "awdovn3p", "B": "76njx274"}, "zoom": null, "cr": {"A": {"name": "Aarohi Gupta", "phone": "7018279308", "remarks": ""}, "B": {"name": "Avijit Singh", "phone": "9415488242", "remarks": "Non-Acad Member"}}, "taAa": {"prof": "Prof. Utkarsh", "aa": "Mr. Shubham Kumar", "ta": ""}, "sections": ["A", "B"], "malcommEnrolled": {"A": [{"name": "A S Ganesh", "roll": "MBA25001", "sec": "A"}, {"name": "Soja", "roll": "MBA25046", "sec": "A"}, {"name": "Asma Beegam", "roll": "MBA25138", "sec": "A"}, {"name": "Basil", "roll": "MBA25141", "sec": "A"}, {"name": "Harikrishnan", "roll": "MBA25148", "sec": "A"}, {"name": "Motheeshwar", "roll": "MBA25158", "sec": "A"}, {"name": "Deepak", "roll": "MBA25197", "sec": "A"}, {"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}, {"name": "Sandipan", "roll": "MBA25220", "sec": "A"}, {"name": "Sayandana", "roll": "MBA25222", "sec": "A"}], "B": [{"name": "Srinithish K", "roll": "MBA25228", "sec": "B"}, {"name": "Aditya M", "roll": "MBA25247", "sec": "B"}, {"name": "Abbas", "roll": "MBAA25003", "sec": "B"}, {"name": "Hridya", "roll": "MBAA25103", "sec": "B"}]}, "totalMalcomm": 14}, {"abbr": "FIM", "full": "Fixed Income Markets", "iw": false, "ms": false, "profs": ["Prof. K.N.Badhani", "Prof. Ashish Kumar"], "gcCodes": {}, "zoom": null, "cr": {"A": {"name": "Hariom Kashyap", "phone": "8708201954", "remarks": ""}}, "taAa": {"prof": "Prof. Ashish Kumar \nProf. K.N.Badhani", "aa": "Ms. Saumya Singh", "ta": ""}, "sections": ["A"], "malcommEnrolled": {}, "totalMalcomm": 0}, {"abbr": "FRMM", "full": "Financial Risk Measurement and Management", "iw": false, "ms": false, "profs": ["Prof. Dilip Kumar"], "gcCodes": {"A": "57ki5dnu", "B": "764s4gmr"}, "zoom": null, "cr": {"A": {"name": "Hariom Kashyap", "phone": "8708201954", "remarks": ""}, "B": {"name": "Shivansh Ojha", "phone": "9335973951", "remarks": ""}}, "taAa": {"prof": "Prof. Dilip Kumar", "aa": "", "ta": "PhD2414_Ms. Yamini Dhatwalia"}, "sections": ["A", "B"], "malcommEnrolled": {"A": [{"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}, {"name": "Sandipan", "roll": "MBA25220", "sec": "A"}, {"name": "Abhijith", "roll": "MBAA25151", "sec": "A"}], "B": [{"name": "Abishek S", "roll": "MBA25003", "sec": "B"}, {"name": "Afnas", "roll": "MBA25124", "sec": "B"}, {"name": "Ashik Ali", "roll": "MBA25137", "sec": "B"}, {"name": "Harikrishnan", "roll": "MBA25148", "sec": "B"}]}, "totalMalcomm": 7}, {"abbr": "IB", "full": "International Business", "iw": false, "ms": false, "profs": ["Prof. Abu Rehan Abbasi"], "gcCodes": {"A": "jw2rkvce", "B": "pdv64ioi"}, "zoom": null, "cr": {"A": {"name": "Aarohi Gupta", "phone": "7018279308", "remarks": ""}, "B": {"name": "Anushka Anand", "phone": "7275008767", "remarks": ""}}, "taAa": {"prof": "Prof. Abu Rehan Abbasi", "aa": "Mr. Mohd Mahboob", "ta": "PhD2409_Mr. Manash Pratim Kalita Sec-B"}, "sections": ["A", "B"], "malcommEnrolled": {"A": [{"name": "Soja", "roll": "MBA25046", "sec": "A"}, {"name": "Aswin H", "roll": "MBA25068", "sec": "A"}, {"name": "Thufail", "roll": "MBA25110", "sec": "A"}, {"name": "Afnas", "roll": "MBA25124", "sec": "A"}, {"name": "Anubhav", "roll": "MBA25131", "sec": "A"}, {"name": "Ashik Ali", "roll": "MBA25137", "sec": "A"}, {"name": "Deepak", "roll": "MBA25197", "sec": "A"}], "B": [{"name": "A S Ganesh", "roll": "MBA25001", "sec": "B"}, {"name": "Nanditha", "roll": "MBAA25036", "sec": "B"}]}, "totalMalcomm": 9}, {"abbr": "IFM", "full": "International Finance Management", "iw": false, "ms": false, "profs": ["Prof. Ratikant Bhaskar"], "gcCodes": {"A": "utmus5nt"}, "zoom": null, "cr": {"A": {"name": "Vanshika Gupta", "phone": "7042152933", "remarks": ""}}, "taAa": {"prof": "Prof. Ratikant Bhaskar", "aa": "", "ta": "PhD2308_Mr. Kapish Lingwal"}, "sections": ["A"], "malcommEnrolled": {}, "totalMalcomm": 0}, {"abbr": "IW-IBCM", "full": "IW_Investment Banking & Capital Markets", "iw": true, "ms": false, "profs": ["Ms. Ramya Pattabiraman"], "gcCodes": {"A": "dwqpnxej"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/89958079715?pwd=YvYgqn8rNXbYv69KGOi5meUXR6JKFS.1", "meetingId": "899 5807 9715", "password": "498548", "studio": "1", "prof": "Ms. Ramya Pattabiraman"}, "cr": {"A": {"name": "Vanshika Gupta", "phone": "7042152933", "remarks": ""}}, "taAa": {"prof": "Ms. Ramya Pattabiraman", "aa": "Ms. Saumya Singh", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Afnas", "roll": "MBA25124", "sec": "A"}, {"name": "Motheeshwar", "roll": "MBA25158", "sec": "A"}, {"name": "Siddhardhan", "roll": "MBA25105", "sec": "A"}]}, "totalMalcomm": 3}, {"abbr": "IW_L", "full": "IW_Lessons in Leadership and Life from Valmiki Ramayana", "iw": true, "ms": false, "profs": ["Ms. Ami Ganatra"], "gcCodes": {"A": "ixxjgdsg"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/89220157440?pwd=9Kez74yJOUgnz1GFGzaYvcO605ExyD.1", "meetingId": "892 2015 7440", "password": "988956", "studio": "1", "prof": "Ms. Ami Ganatra"}, "cr": {"A": {"name": "Anushka Anand", "phone": "7275008767", "remarks": ""}}, "taAa": {"prof": "Ms. Ami Ganatra", "aa": "Mr. Shantanu Kharkwal", "ta": ""}, "sections": ["A"], "malcommEnrolled": {}, "totalMalcomm": 0}, {"abbr": "IW_M", "full": "IW_Marketing of high technology products and services", "iw": true, "ms": false, "profs": ["Mr. Prasenjit Roy"], "gcCodes": {"A": "wutpc5mh"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/82897219603?pwd=ifeHpWh3mORAy11merweq63pUUjAv7.1", "meetingId": "828 9721 9603", "password": "146308", "studio": "1", "prof": "Mr. Prasenjit Roy"}, "cr": {"A": {"name": "Aryan Chopra", "phone": "9811859724", "remarks": ""}}, "taAa": {"prof": "Mr. Prasenjit Roy", "aa": "Mr. Shubham Kumar", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Aswin H", "roll": "MBA25068", "sec": "A"}, {"name": "Thufail", "roll": "MBA25110", "sec": "A"}, {"name": "Ashik Ali", "roll": "MBA25137", "sec": "A"}, {"name": "Asma Beegam", "roll": "MBA25138", "sec": "A"}, {"name": "Harikrishnan", "roll": "MBA25148", "sec": "A"}, {"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}, {"name": "Aditya M", "roll": "MBA25247", "sec": "A"}]}, "totalMalcomm": 7}, {"abbr": "IW_S", "full": "IW_Supply Chain Planning & Synchronization Using SAP IBP & Advanced Analytics", "iw": true, "ms": false, "profs": ["Mr Rahul Altekar"], "gcCodes": {"A": "None"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/89752884789?pwd=E30b82x8WrJJcb03oqHv30sfxua2PO.1", "meetingId": "897 5288 4789", "password": "508155", "studio": "1", "prof": "Mr Rahul Altekar"}, "cr": {"A": {"name": "Arpit Kushwaha", "phone": "9328162808", "remarks": ""}}, "taAa": {"prof": "Mr Rahul Altekar", "aa": "Dr. Mahfooz Alam", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Abishek S", "roll": "MBA25003", "sec": "A"}, {"name": "Deepak", "roll": "MBA25197", "sec": "A"}, {"name": "Srinithish K", "roll": "MBA25228", "sec": "A"}, {"name": "Athulya", "roll": "MBAA25089", "sec": "A"}, {"name": "Shija Farvin", "roll": "MBAA25136", "sec": "A"}]}, "totalMalcomm": 5}, {"abbr": "LHPT", "full": "Leading High-Performance Teams", "iw": false, "ms": false, "profs": ["Prof. Mridul Maheshwari"], "gcCodes": {"A": "6iggp7k7"}, "zoom": null, "cr": {"A": {"name": "Arpit Kushwaha", "phone": "9328162808", "remarks": ""}}, "taAa": {"prof": "Prof. Mridul Maheshwari", "aa": "Ms. Pallavi Pandey", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Soja", "roll": "MBA25046", "sec": "A"}, {"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}]}, "totalMalcomm": 2}, {"abbr": "MA", "full": "Marketing Analytics", "iw": false, "ms": false, "profs": ["Prof. Shivam Rai"], "gcCodes": {"A": "4npipbqm", "B": "wshn6eug"}, "zoom": null, "cr": {"A": {"name": "Gatee Khenwar", "phone": "9617113651", "remarks": ""}, "B": {"name": "Urja Ingle", "phone": "9370618620", "remarks": ""}}, "taAa": {"prof": "Prof. Shivam Rai", "aa": "Mr. Manzar Ali Sec-A", "ta": "PhD2410_Mr. Mathew Praful Mohan Sec-B"}, "sections": ["A", "B"], "malcommEnrolled": {"A": [{"name": "Siddhardhan", "roll": "MBA25105", "sec": "A"}, {"name": "Abbas", "roll": "MBAA25003", "sec": "A"}], "B": [{"name": "Niranjana", "roll": "MBAA25123", "sec": "B"}]}, "totalMalcomm": 3}, {"abbr": "MA-FI", "full": "Merger & Acqusitions", "iw": false, "ms": false, "profs": ["Prof. Kamal Ghosh Ray"], "gcCodes": {"A": "fa2at2f5"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/84206768775?pwd=GiQtIUgiEbMANZScHUbF89tUdZhnUP.1", "meetingId": "842 0676 8775", "password": "627421", "studio": "1", "prof": "Dr. Kamal Ghosh Ray"}, "cr": {"A": {"name": "Shivansh Ojha", "phone": "9335973951", "remarks": ""}}, "taAa": {"prof": "Dr. Kamal Ghosh Ray", "aa": "Mr. Sujeet Singh", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Afnas", "roll": "MBA25124", "sec": "A"}, {"name": "Ashik Ali", "roll": "MBA25137", "sec": "A"}, {"name": "Harikrishnan", "roll": "MBA25148", "sec": "A"}, {"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}, {"name": "Sandipan", "roll": "MBA25220", "sec": "A"}, {"name": "Sayandana", "roll": "MBA25222", "sec": "A"}]}, "totalMalcomm": 6}, {"abbr": "MC", "full": "Management Consulting", "iw": false, "ms": false, "profs": ["Prof. Gurveer Singh Jaswal", "Prof. Sameep Jain"], "gcCodes": {"A": "q5yxqapt", "B": "v5abd2g7"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/87398539138?pwd=KjwD6Lazm3SA88Vj1TebcacxMPoIQj.1", "meetingId": "873 9853 9138", "password": "657766", "studio": "1", "prof": "Prof. Sameep Jain"}, "cr": {"A": {"name": "Urja Ingle", "phone": "9370618620", "remarks": ""}, "B": {"name": "Aarohi Gupta", "phone": "7018279308", "remarks": ""}}, "taAa": {"prof": "Prof. Gurveer Singh Jaswal -A\nProf. Sameep Jain-B", "aa": "Mr. Abhishek Patel", "ta": ""}, "sections": ["A", "B"], "malcommEnrolled": {"A": [{"name": "Anubhav", "roll": "MBA25131", "sec": "A"}, {"name": "Basil", "roll": "MBA25141", "sec": "A"}, {"name": "Sandipan", "roll": "MBA25220", "sec": "A"}, {"name": "Sayandana", "roll": "MBA25222", "sec": "A"}, {"name": "Srinithish K", "roll": "MBA25228", "sec": "A"}], "B": [{"name": "A S Ganesh", "roll": "MBA25001", "sec": "B"}, {"name": "Aswin H", "roll": "MBA25068", "sec": "B"}, {"name": "Siddhardhan", "roll": "MBA25105", "sec": "B"}, {"name": "Thufail", "roll": "MBA25110", "sec": "B"}, {"name": "Harikrishnan", "roll": "MBA25148", "sec": "B"}, {"name": "Motheeshwar", "roll": "MBA25158", "sec": "B"}]}, "totalMalcomm": 11}, {"abbr": "MST", "full": "Marketing Storytelling", "iw": false, "ms": false, "profs": ["Prof. Kumkum Bharti (0.5)", "Prof. Smarak Samarjeet (0.5)"], "gcCodes": {"A": "jlof4ktc"}, "zoom": null, "cr": {"A": {"name": "Hariom Kashyap", "phone": "8708201954", "remarks": ""}}, "taAa": {"prof": "Prof. Smarak Samarjeet \nProf. Kumkum Bharti", "aa": "Ms. Pallavi Kumari\nMr. Shubham Kumar", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Aswin H", "roll": "MBA25068", "sec": "A"}, {"name": "Siddhardhan", "roll": "MBA25105", "sec": "A"}, {"name": "Thufail", "roll": "MBA25110", "sec": "A"}, {"name": "Afnas", "roll": "MBA25124", "sec": "A"}, {"name": "Asma Beegam", "roll": "MBA25138", "sec": "A"}, {"name": "Sayandana", "roll": "MBA25222", "sec": "A"}, {"name": "Srinithish K", "roll": "MBA25228", "sec": "A"}]}, "totalMalcomm": 7}, {"abbr": "PBM", "full": "Product and Brand Management", "iw": false, "ms": false, "profs": ["Prof. Madhurima Deb"], "gcCodes": {"A": "invokndr"}, "zoom": null, "cr": {"A": {"name": "Avijit Singh", "phone": "9415488242", "remarks": "Non-Acad Member"}}, "taAa": {"prof": "Prof. Madhurima Deb", "aa": "", "ta": "PhD2415_Ms. Priya Tyagi"}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Abishek S", "roll": "MBA25003", "sec": "A"}, {"name": "Siddhardhan", "roll": "MBA25105", "sec": "A"}, {"name": "Asma Beegam", "roll": "MBA25138", "sec": "A"}, {"name": "Sayandana", "roll": "MBA25222", "sec": "A"}, {"name": "Niranjana", "roll": "MBAA25123", "sec": "A"}]}, "totalMalcomm": 5}, {"abbr": "PEIB", "full": "Private Equity and Investment Banking", "iw": false, "ms": false, "profs": ["Prof. J. N. Mukhopadhyaya"], "gcCodes": {"A": "sc7bf4bm"}, "zoom": {"link": "https://iimkashipur-ac-in.zoom.us/j/81183340274?pwd=WnLoOo2tW6vgqLj5E5aEo0Z5gBzPqV.1", "meetingId": "811 8334 0274", "password": "828627", "studio": "1", "prof": "Dr. J. N. Mukhopadhyaya"}, "cr": {"A": {"name": "Shivansh Ojha", "phone": "9335973951", "remarks": ""}}, "taAa": {"prof": "Dr. J. N. Mukhopadhyaya", "aa": "Ms. Saumya Singh", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Abishek S", "roll": "MBA25003", "sec": "A"}, {"name": "P S Pavithra", "roll": "MBA25215", "sec": "A"}, {"name": "Aditya M", "roll": "MBA25247", "sec": "A"}]}, "totalMalcomm": 3}, {"abbr": "PM", "full": "Project Management", "iw": false, "ms": false, "profs": ["Prof. Sunil K Jauhar"], "gcCodes": {"A": "43umuaeb", "B": "myolmbsq"}, "zoom": null, "cr": {"A": {"name": "Sree Nath Rajasekaran", "phone": "9445893923", "remarks": ""}, "B": {"name": "Aarohi Gupta", "phone": "7018279308", "remarks": ""}}, "taAa": {"prof": "Prof. Sunil K Jauhar", "aa": "Mr. Amol Chaurasia", "ta": ""}, "sections": ["A", "B"], "malcommEnrolled": {"A": [{"name": "Abishek S", "roll": "MBA25003", "sec": "A"}, {"name": "Ashik Ali", "roll": "MBA25137", "sec": "A"}, {"name": "Harikrishnan", "roll": "MBA25148", "sec": "A"}], "B": [{"name": "A S Ganesh", "roll": "MBA25001", "sec": "B"}, {"name": "Anubhav", "roll": "MBA25131", "sec": "B"}, {"name": "Asma Beegam", "roll": "MBA25138", "sec": "B"}, {"name": "Basil", "roll": "MBA25141", "sec": "B"}, {"name": "Motheeshwar", "roll": "MBA25158", "sec": "B"}, {"name": "Deepak", "roll": "MBA25197", "sec": "B"}, {"name": "Srinithish K", "roll": "MBA25228", "sec": "B"}]}, "totalMalcomm": 10}, {"abbr": "SCW", "full": "Supply Chain Weaponization", "iw": false, "ms": false, "profs": ["Prof. Rachita Gupta"], "gcCodes": {"A": "br4wpjyy"}, "zoom": null, "cr": {"A": {"name": "Arpit Kushwaha", "phone": "9328162808", "remarks": ""}}, "taAa": {"prof": "Prof. Rachita Gupta", "aa": "Dr. Mahfooz Alam", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Thufail", "roll": "MBA25110", "sec": "A"}, {"name": "Ashik Ali", "roll": "MBA25137", "sec": "A"}, {"name": "Motheeshwar", "roll": "MBA25158", "sec": "A"}, {"name": "Srinithish K", "roll": "MBA25228", "sec": "A"}]}, "totalMalcomm": 4}, {"abbr": "SSM", "full": "Strategic Sourcing Management", "iw": false, "ms": false, "profs": ["Prof. Kunal Ganguly"], "gcCodes": {"A": "njjvuthk"}, "zoom": null, "cr": {"A": {"name": "Rutvi Shah", "phone": "7678255691", "remarks": "Non-Acad Member"}}, "taAa": {"prof": "Prof. Kunal Ganguly", "aa": "Dr. Mahfooz Alam", "ta": ""}, "sections": ["A"], "malcommEnrolled": {"A": [{"name": "Aswin H", "roll": "MBA25068", "sec": "A"}, {"name": "Afnas", "roll": "MBA25124", "sec": "A"}, {"name": "Anubhav", "roll": "MBA25131", "sec": "A"}, {"name": "Basil", "roll": "MBA25141", "sec": "A"}, {"name": "Aditya M", "roll": "MBA25247", "sec": "A"}]}, "totalMalcomm": 5}];
+const STUDENTS = [{"name": "A S Ganesh", "roll": "MBA25001", "courses": [{"a": "AMDA", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "IB", "s": "B"}, {"a": "MC", "s": "B"}, {"a": "PM", "s": "B"}]}, {"name": "Abbas", "roll": "MBAA25003", "courses": [{"a": "DM", "s": "B"}, {"a": "MA", "s": "A"}]}, {"name": "Abhijith", "roll": "MBAA25151", "courses": [{"a": "FRMM", "s": "A"}]}, {"name": "Abishek S", "roll": "MBA25003", "courses": [{"a": "ADT", "s": "A"}, {"a": "FRMM", "s": "B"}, {"a": "IW_S", "s": "A"}, {"a": "PEIB", "s": "A"}, {"a": "PBM", "s": "A"}, {"a": "PM", "s": "A"}]}, {"name": "Aditya M", "roll": "MBA25247", "courses": [{"a": "ADT", "s": "A"}, {"a": "B2BM", "s": "A"}, {"a": "DM", "s": "B"}, {"a": "IW_M", "s": "A"}, {"a": "PEIB", "s": "A"}, {"a": "SSM", "s": "A"}]}, {"name": "Afnas", "roll": "MBA25124", "courses": [{"a": "FRMM", "s": "B"}, {"a": "IB", "s": "A"}, {"a": "IW-IBCM", "s": "A"}, {"a": "MST", "s": "A"}, {"a": "MA-FI", "s": "A"}, {"a": "SSM", "s": "A"}]}, {"name": "Anubhav", "roll": "MBA25131", "courses": [{"a": "ADT", "s": "A"}, {"a": "IB", "s": "A"}, {"a": "MC", "s": "A"}, {"a": "PM", "s": "B"}, {"a": "SSM", "s": "A"}]}, {"name": "Ashik Ali", "roll": "MBA25137", "courses": [{"a": "FRMM", "s": "B"}, {"a": "IB", "s": "A"}, {"a": "IW_M", "s": "A"}, {"a": "MA-FI", "s": "A"}, {"a": "PM", "s": "A"}, {"a": "SCW", "s": "A"}]}, {"name": "Asma Beegam", "roll": "MBA25138", "courses": [{"a": "B2BM", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "IW_M", "s": "A"}, {"a": "MST", "s": "A"}, {"a": "PBM", "s": "A"}, {"a": "PM", "s": "B"}]}, {"name": "Aswin H", "roll": "MBA25068", "courses": [{"a": "ADT", "s": "A"}, {"a": "IB", "s": "A"}, {"a": "IW_M", "s": "A"}, {"a": "MC", "s": "B"}, {"a": "MST", "s": "A"}, {"a": "SSM", "s": "A"}]}, {"name": "Athulya", "roll": "MBAA25089", "courses": [{"a": "AMDA", "s": "A"}, {"a": "IW_S", "s": "A"}]}, {"name": "Basil", "roll": "MBA25141", "courses": [{"a": "B2BM", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "MC", "s": "A"}, {"a": "PM", "s": "B"}, {"a": "SSM", "s": "A"}]}, {"name": "Deepak", "roll": "MBA25197", "courses": [{"a": "ADT", "s": "A"}, {"a": "B2BM", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "IB", "s": "A"}, {"a": "IW_S", "s": "A"}, {"a": "PM", "s": "B"}]}, {"name": "Harikrishnan", "roll": "MBA25148", "courses": [{"a": "DM", "s": "A"}, {"a": "FRMM", "s": "B"}, {"a": "IW_M", "s": "A"}, {"a": "MC", "s": "B"}, {"a": "MA-FI", "s": "A"}, {"a": "PM", "s": "A"}]}, {"name": "Hridya", "roll": "MBAA25103", "courses": [{"a": "AMDA", "s": "A"}, {"a": "DM", "s": "B"}]}, {"name": "Motheeshwar", "roll": "MBA25158", "courses": [{"a": "ADT", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "IW-IBCM", "s": "A"}, {"a": "MC", "s": "B"}, {"a": "PM", "s": "B"}, {"a": "SCW", "s": "A"}]}, {"name": "Nanditha", "roll": "MBAA25036", "courses": [{"a": "IB", "s": "B"}]}, {"name": "Niranjana", "roll": "MBAA25123", "courses": [{"a": "MA", "s": "B"}, {"a": "PBM", "s": "A"}]}, {"name": "P S Pavithra", "roll": "MBA25215", "courses": [{"a": "CCL", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "FRMM", "s": "A"}, {"a": "IW_M", "s": "A"}, {"a": "LHPT", "s": "A"}, {"a": "MA-FI", "s": "A"}, {"a": "PEIB", "s": "A"}]}, {"name": "Sandipan", "roll": "MBA25220", "courses": [{"a": "ADT", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "FRMM", "s": "A"}, {"a": "MC", "s": "A"}, {"a": "MA-FI", "s": "A"}]}, {"name": "Sayandana", "roll": "MBA25222", "courses": [{"a": "DM", "s": "A"}, {"a": "MC", "s": "A"}, {"a": "MST", "s": "A"}, {"a": "MA-FI", "s": "A"}, {"a": "PBM", "s": "A"}]}, {"name": "Shija Farvin", "roll": "MBAA25136", "courses": [{"a": "AMDA", "s": "A"}, {"a": "IW_S", "s": "A"}]}, {"name": "Siddhardhan", "roll": "MBA25105", "courses": [{"a": "ADT", "s": "A"}, {"a": "IW-IBCM", "s": "A"}, {"a": "MC", "s": "B"}, {"a": "MA", "s": "A"}, {"a": "MST", "s": "A"}, {"a": "PBM", "s": "A"}]}, {"name": "Soja", "roll": "MBA25046", "courses": [{"a": "ADT", "s": "A"}, {"a": "CCL", "s": "A"}, {"a": "DM", "s": "A"}, {"a": "IB", "s": "A"}, {"a": "LHPT", "s": "A"}]}, {"name": "Srinithish K", "roll": "MBA25228", "courses": [{"a": "DM", "s": "B"}, {"a": "IW_S", "s": "A"}, {"a": "MC", "s": "A"}, {"a": "MST", "s": "A"}, {"a": "PM", "s": "B"}, {"a": "SCW", "s": "A"}]}, {"name": "Thufail", "roll": "MBA25110", "courses": [{"a": "ADT", "s": "A"}, {"a": "IB", "s": "A"}, {"a": "IW_M", "s": "A"}, {"a": "MC", "s": "B"}, {"a": "MST", "s": "A"}, {"a": "SCW", "s": "A"}]}];
 
-const STUDENTS = [
-  { name:"Thufail",      roll:"MBA25110", courses:[{a:"MS",s:"B"},{a:"IW-HC",s:"A"},{a:"SDM",s:"A"},{a:"DV",s:"A"},{a:"LM",s:"A"},{a:"CSS",s:"B"},{a:"RMDP",s:"A"},{a:"DMV",s:"A"},{a:"QMSS",s:"B"}] },
-  { name:"Aswin H",      roll:"MBA25068", courses:[{a:"MS",s:"A"},{a:"CB",s:"B"},{a:"SEM",s:"B"},{a:"IW-HC",s:"A"},{a:"SDM",s:"A"},{a:"RMDP",s:"A"},{a:"DMV",s:"A"},{a:"QMSS",s:"B"}] },
-  { name:"Basil",        roll:"MBA25141", courses:[{a:"MS",s:"A"},{a:"SEM",s:"B"},{a:"CRM",s:"A"},{a:"SDM",s:"A"},{a:"LM",s:"A"},{a:"RMDP",s:"A"},{a:"IW-SCM",s:"A"},{a:"QMSS",s:"B"}] },
-  { name:"Harikrishnan", roll:"MBA25148", courses:[{a:"MS",s:"A"},{a:"CB",s:"A"},{a:"CRM",s:"A"},{a:"IW-HC",s:"A"},{a:"SDM",s:"A"},{a:"LM",s:"A"},{a:"RMDP",s:"A"},{a:"ServM",s:"A"}] },
-  { name:"Ashik Ali",    roll:"MBA25137", courses:[{a:"MS",s:"A"},{a:"CB",s:"A"},{a:"SEM",s:"B"},{a:"LM",s:"A"},{a:"FD",s:"B"},{a:"RMDP",s:"A"},{a:"QMSS",s:"B"}] },
-  { name:"Abhijith",     roll:"MBAA25151",courses:[{a:"FD",s:"A"},{a:"CIMD",s:"A"}] },
-  { name:"Sayandana",    roll:"MBA25222", courses:[{a:"MS",s:"D"},{a:"SEM",s:"B"},{a:"IW-HC",s:"A"},{a:"SDM",s:"A"},{a:"CSS",s:"A"},{a:"DMV",s:"A"},{a:"ServM",s:"A"},{a:"CBM",s:"A"}] },
-  { name:"Niranjana",    roll:"MBAA25123",courses:[{a:"SLM-R",s:"A"},{a:"CIMD",s:"A"}] },
-  { name:"Asma Beegam",  roll:"MBA25138", courses:[{a:"MS",s:"A"},{a:"CB",s:"A"},{a:"SEM",s:"B"},{a:"CRM",s:"A"},{a:"SDM",s:"A"},{a:"RMDP",s:"A"},{a:"ServM",s:"A"}] },
-  { name:"A S Ganesh",   roll:"MBA25001", courses:[{a:"MS",s:"D"},{a:"SEM",s:"A"},{a:"IW-HC",s:"A"},{a:"DV",s:"A"},{a:"QMSS",s:"B"},{a:"SLM-R",s:"A"},{a:"DMV",s:"A"},{a:"EC",s:"A"}] },
-  { name:"Athulya",      roll:"MBAA25089",courses:[{a:"SLM-R",s:"A"}] },
-  { name:"Nanditha",     roll:"MBAA25036",courses:[{a:"CRM",s:"A"}] },
-  { name:"Hridya",       roll:"MBAA25103",courses:[{a:"SLM-R",s:"A"},{a:"CIMD",s:"A"}] },
-  { name:"Shija Farvin", roll:"MBAA25136",courses:[{a:"SLM-R",s:"A"}] },
-  { name:"Abbas",        roll:"MBAA25003",courses:[{a:"CRM",s:"A"},{a:"CIMD",s:"B"}] },
-  { name:"Soja",         roll:"MBA25046", courses:[{a:"MS",s:"D"},{a:"CB",s:"B"},{a:"SEM",s:"A"},{a:"CSS",s:"B"},{a:"DV",s:"A"},{a:"EC",s:"A"},{a:"SLCM",s:"A"}] },
-  { name:"P S Pavithra", roll:"MBA25215", courses:[{a:"MS",s:"D"},{a:"CB",s:"A"},{a:"SEM",s:"B"},{a:"SDM",s:"A"},{a:"FD",s:"A"},{a:"IW-SCM",s:"A"},{a:"CBM",s:"A"},{a:"SLCM",s:"A"}] },
-  { name:"Afnas",        roll:"MBA25124", courses:[{a:"MS",s:"B"},{a:"CB",s:"B"},{a:"SEM",s:"B"},{a:"CRM",s:"A"},{a:"LM",s:"B"},{a:"FD",s:"B"},{a:"IW-SCM",s:"A"},{a:"QMSS",s:"B"}] },
-  { name:"Abishek S",    roll:"MBA25003", courses:[{a:"MS",s:"D"},{a:"CB",s:"B"},{a:"CRM",s:"B"},{a:"DV",s:"A"},{a:"FD",s:"B"},{a:"BV",s:"A"},{a:"SLCM",s:"A"}] },
-  { name:"Motheeshwar",  roll:"MBA25158", courses:[{a:"MS",s:"D"},{a:"CB",s:"A"},{a:"CRM",s:"B"},{a:"DV",s:"A"},{a:"LM",s:"B"},{a:"CSS",s:"A"},{a:"IW-SCM",s:"A"},{a:"CCCM",s:"A"},{a:"CIMD",s:"B"}] },
-  { name:"Siddhardhan",  roll:"MBA25105", courses:[{a:"MS",s:"A"},{a:"CB",s:"B"},{a:"IW-HC",s:"A"},{a:"CSS",s:"B"},{a:"DMV",s:"A"},{a:"ServM",s:"A"},{a:"CCCM",s:"A"},{a:"EC",s:"A"}] },
-  { name:"Anubhav",      roll:"MBA25131", courses:[{a:"MS",s:"D"},{a:"CB",s:"B"},{a:"CRM",s:"A"},{a:"IW-HC",s:"A"},{a:"SDM",s:"A"},{a:"DV",s:"A"},{a:"LM",s:"A"},{a:"GenAI",s:"A"}] },
-  { name:"Sandipan",     roll:"MBA25220", courses:[{a:"MS",s:"D"},{a:"SEM",s:"A"},{a:"IW-HC",s:"A"},{a:"DV",s:"A"},{a:"FD",s:"A"},{a:"CSS",s:"A"},{a:"CBM",s:"A"},{a:"CCCM",s:"A"}] },
-  { name:"Deepak",       roll:"MBA25197", courses:[{a:"MS",s:"B"},{a:"CRM",s:"A"},{a:"IW-HC",s:"A"},{a:"LM",s:"A"},{a:"QMSS",s:"B"},{a:"SEM",s:"B"},{a:"EC",s:"A"},{a:"GenAI",s:"A"}] },
-];
+let activeTab = 'overview';
+let selectedMemberFilter = '';
 
-// ─────────────────────────────────────────────
-// STATE
-// ─────────────────────────────────────────────
-let selectedSubjects  = [];
-let highlightedStudent = null;
-let activePerson      = null;
-let activeTab         = 'center';   // 'left' | 'center'  (mobile panel in view)
-let modalStudent      = null;       // name of student whose sheet is open, or null
-let compareMode       = false;      // multi-select mode for touch (subjects)
-let comparePeopleMode = false;      // standalone "compare two people" view
-let comparePeople     = [null, null];
-let isMobile = () => window.innerWidth <= 640;
-
-const STORE_KEY = 'classfinder.lastview.v1';
-
-// ─────────────────────────────────────────────
-// SNAPSHOT / PERSISTENCE / HISTORY
-// ─────────────────────────────────────────────
-// A single object captures every navigable bit of UI state. We push it to
-// history on each forward action and restore it on popstate, so the device
-// back gesture/button walks backwards through the app instead of leaving it.
-function getSnapshot() {
-  return {
-    activePerson,
-    selectedSubjects: [...selectedSubjects],
-    activeTab,
-    modalStudent,
-    compareMode,
-    comparePeopleMode,
-    comparePeople: [...comparePeople],
-  };
+function initApp() {
+  buildMemberDropdowns();
+  renderHeatmap();
+  renderCourses();
+  renderDirectory();
+  renderCompareView();
+  setupSheetGestures();
 }
 
-function persist() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(getSnapshot())); } catch (e) {}
-}
-
-function loadPersisted() {
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return null;
-    const s = JSON.parse(raw);
-    // Validate the saved person/subjects still exist in the data.
-    if (s.activePerson && !STUDENTS.some(x => x.name === s.activePerson)) s.activePerson = null;
-    if (Array.isArray(s.selectedSubjects))
-      s.selectedSubjects = s.selectedSubjects.filter(a => COURSES.some(c => c.abbr === a));
-    else s.selectedSubjects = [];
-    // Validate the two compared people still exist and aren't duplicates.
-    s.comparePeople = Array.isArray(s.comparePeople) ? s.comparePeople.slice(0, 2) : [];
-    s.comparePeople = s.comparePeople.map(n => (n && STUDENTS.some(x => x.name === n)) ? n : null);
-    while (s.comparePeople.length < 2) s.comparePeople.push(null);
-    if (s.comparePeople[0] && s.comparePeople[0] === s.comparePeople[1]) s.comparePeople[1] = null;
-    s.comparePeopleMode = !!s.comparePeopleMode;
-    return s;
-  } catch (e) { return null; }
-}
-
-// Push the current state as a new history entry (a forward navigation step).
-// History may be unavailable (sandboxed iframe / file://); never let that break the app.
-let historyOK = true;
-function pushNav() {
-  if (historyOK) {
-    try { history.pushState({ app: true, snap: getSnapshot() }, ''); }
-    catch (e) { historyOK = false; }
+function haptic(ms = 8) {
+  if (navigator.vibrate) {
+    try { navigator.vibrate(ms); } catch (e) {}
   }
-  persist();
 }
 
-// Apply a snapshot to the live state + DOM WITHOUT touching history.
-function applySnapshot(s) {
-  activePerson     = s.activePerson || null;
-  selectedSubjects = Array.isArray(s.selectedSubjects) ? [...s.selectedSubjects] : [];
-  activeTab        = s.activeTab || 'center';
-  compareMode      = !!s.compareMode;
-  comparePeopleMode = !!s.comparePeopleMode;
-  comparePeople    = Array.isArray(s.comparePeople) ? [...s.comparePeople] : [null, null];
-  while (comparePeople.length < 2) comparePeople.push(null);
-  document.getElementById('person-select').value = activePerson || '';
-  updatePersonBar();
-  updateCompareToggle();
-  filterSubjectList();
-  // Modal state
-  if (s.modalStudent) openModalDOM(s.modalStudent);
-  else closeModalDOM();
-  render();
-  persist();
+function toggleTheme() {
+  haptic(10);
+  document.body.classList.toggle('dark-theme');
 }
 
-// ─────────────────────────────────────────────
-// MOBILE TAB NAVIGATION
-// ─────────────────────────────────────────────
-// Low-level: reflect `activeTab` in the DOM. No history side effects.
-function applyTabDOM() {
-  const panels = { left:'left-panel', center:'center-panel' };
-  ['left-panel','center-panel','right-panel'].forEach(id => {
-    document.getElementById(id).classList.remove('mobile-active');
-  });
-  if (!isMobile()) {
-    // Clear any inline display left over from a mobile session so CSS can hide it.
-    document.getElementById('back-to-center').style.display = '';
-    return;
-  }
-  document.getElementById(panels[activeTab] || 'center-panel').classList.add('mobile-active');
+function switchTab(tabId) {
+  haptic(10);
+  activeTab = tabId;
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
 
-  ['tab-subjects','tab-overview','tab-compare'].forEach(id => {
-    document.getElementById(id).classList.remove('active');
-  });
-  // The center area hosts both the Overview and the Compare-people screens;
-  // `comparePeopleMode` decides which tab reads as active.
-  let activeTabId;
-  if (activeTab === 'left') activeTabId = 'tab-subjects';
-  else if (comparePeopleMode) activeTabId = 'tab-compare';
-  else activeTabId = 'tab-overview';
-  document.getElementById(activeTabId).classList.add('active');
-
-  document.getElementById('back-to-center').style.display = activeTab === 'left' ? 'flex' : 'none';
+  const pane = document.getElementById('pane-' + tabId);
+  const btn = document.getElementById('nav-' + tabId);
+  if (pane) pane.classList.add('active');
+  if (btn) btn.classList.add('active');
 }
 
-// User tapped a tab (or we navigate programmatically): a forward step.
-function mobileShowTab(tab) {
-  if (tab === 'right') tab = 'center';          // roster tab removed on mobile
-  if (!isMobile()) return;
-
-  if (tab === 'compare') {
-    // Show the people-compare screen in the center area.
-    if (comparePeopleMode && activeTab === 'center') return;
-    comparePeopleMode = true;
-    activeTab = 'center';
-  } else if (tab === 'center') {
-    // Overview always leaves people-compare mode.
-    if (activeTab === 'center' && !comparePeopleMode) return;
-    comparePeopleMode = false;
-    activeTab = 'center';
-  } else { // 'left' — Subjects panel keeps whatever the center is showing.
-    if (activeTab === 'left') return;
-    activeTab = 'left';
-  }
-  pushNav();
-  render();   // render() rebuilds the center content and calls applyTabDOM()
+function showToast(msg) {
+  const t = document.getElementById('toast-el');
+  t.textContent = msg;
+  t.classList.add('visible');
+  setTimeout(() => t.classList.remove('visible'), 2200);
 }
 
-// ─────────────────────────────────────────────
-// HELPERS
-// ─────────────────────────────────────────────
-function courseObj(abbr) { return COURSES.find(c => c.abbr === abbr); }
-
-function getEnrolledInCourse(abbr) {
-  return STUDENTS.filter(s => s.courses.some(c => c.a === abbr));
-}
-
-function getSectionForStudent(name, abbr) {
-  const s = STUDENTS.find(x => x.name === name);
-  if (!s) return '';
-  const c = s.courses.find(c => c.a === abbr);
-  return c ? c.s : '';
-}
-
-function secClass(s) { return `sec-${s.trim()}`; }
-
-function personCourseAbbrs() {
-  if (!activePerson) return null;
-  const p = STUDENTS.find(x => x.name === activePerson);
-  return p ? p.courses.map(c => c.a) : [];
-}
-
-function personSameSectionAbbrs() {
-  if (!activePerson) return null;
-  const p = STUDENTS.find(x => x.name === activePerson);
-  if (!p) return [];
-  return p.courses
-    .filter(pc => STUDENTS.some(s => s.name !== activePerson && s.courses.some(c => c.a === pc.a && c.s === pc.s)))
-    .map(pc => pc.a);
-}
-
-// ─────────────────────────────────────────────
-// BUILD LEFT PANEL
-// ─────────────────────────────────────────────
-function buildPersonSelect() {
-  const sel = document.getElementById('person-select');
-  sel.innerHTML = '<option value="">— Everyone —</option>';
-  [...STUDENTS].sort((a,b) => a.name.localeCompare(b.name)).forEach(s => {
-    const opt = document.createElement('option');
-    opt.value = s.name;
-    opt.textContent = `${s.name} (${s.roll})`;
-    sel.appendChild(opt);
+function copyText(txt, label) {
+  haptic(12);
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast(label ? `Copied ${label}: ${txt}` : `Copied: ${txt}`);
+  }).catch(() => {
+    showToast(`Copied: ${txt}`);
   });
 }
 
-function buildSubjectList() {
-  const sorted = [...COURSES].sort((a,b) => getEnrolledInCourse(b.abbr).length - getEnrolledInCourse(a.abbr).length);
-  const container = document.getElementById('subject-list');
-  container.innerHTML = '';
-  sorted.forEach(c => {
-    const div = document.createElement('div');
-    const cls = c.ms ? 'ms' : c.iw ? 'iw' : '';
-    div.className = 'subject-item' + (cls ? ' ' + cls : '');
-    div.id = 'si-' + c.abbr;
-    div.dataset.abbr = c.abbr;
-    div.dataset.full = c.full.toLowerCase();
-    div.innerHTML = `
-      <div class="subject-dot"></div>
-      <div class="subject-name">${c.abbr}<br><span style="font-weight:400;color:#888;font-size:10px">${c.full}</span></div>
-      <div class="subject-badge" id="badge-${c.abbr}">${getEnrolledInCourse(c.abbr).length}</div>
-    `;
-    attachSubjectHandlers(div, c.abbr);
-    container.appendChild(div);
+/* ── MEMBER DROPDOWNS POPULATION ── */
+function buildMemberDropdowns() {
+  const filterSel = document.getElementById('course-member-filter');
+  const m1Sel = document.getElementById('cmp-m1');
+  const m2Sel = document.getElementById('cmp-m2');
+
+  let filterOpts = '<option value="">All Malcomm Courses (24)</option>';
+  let cmpOpts = '<option value="">Select Member...</option>';
+
+  STUDENTS.forEach(s => {
+    filterOpts += `<option value="${s.roll}">${s.name} (${s.roll})</option>`;
+    cmpOpts += `<option value="${s.roll}">${s.name} (${s.roll})</option>`;
   });
+
+  filterSel.innerHTML = filterOpts;
+  m1Sel.innerHTML = cmpOpts;
+  m2Sel.innerHTML = cmpOpts;
 }
 
-// Tap = select (or toggle in compare mode); Ctrl/Cmd-click or compare mode = multi;
-// long-press (touch) = add to comparison.
-function attachSubjectHandlers(el, abbr) {
-  el.onclick = (e) => {
-    if (el.dataset.suppressClick === '1') { el.dataset.suppressClick = '0'; return; }
-    toggleSubject(abbr, e.ctrlKey || e.metaKey || compareMode);
-  };
-
-  let lpTimer = null;
-  const startLP = () => {
-    el.dataset.suppressClick = '0';
-    lpTimer = setTimeout(() => {
-      lpTimer = null;
-      el.dataset.suppressClick = '1';   // swallow the click that follows touchend
-      if (!compareMode) { compareMode = true; updateCompareToggle(); }
-      haptic(15);
-      toggleSubject(abbr, true);
-    }, 450);
-  };
-  const cancelLP = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
-  el.addEventListener('touchstart', startLP, { passive: true });
-  el.addEventListener('touchend', cancelLP);
-  el.addEventListener('touchmove', cancelLP, { passive: true });
-  el.addEventListener('touchcancel', cancelLP);
-}
-
-function filterSubjectList() {
-  const q = document.getElementById('subject-search').value.toLowerCase();
-  const sameSec = personSameSectionAbbrs();
-  document.querySelectorAll('.subject-item').forEach(el => {
-    const abbr = el.dataset.abbr;
-    const textMatch = el.dataset.full.includes(q) || abbr.toLowerCase().includes(q);
-    const personMatch = !sameSec || sameSec.includes(abbr);
-    el.style.display = (textMatch && personMatch) ? '' : 'none';
-  });
-}
-
-// ─────────────────────────────────────────────
-// PERSON FILTER
-// ─────────────────────────────────────────────
-function onPersonChange() {
-  const val = document.getElementById('person-select').value;
-  activePerson = val || null;
-  selectedSubjects = [];
-  compareMode = false;
-  comparePeopleMode = false;
-  updatePersonBar();
-  updateCompareToggle();
-  filterSubjectList();
-  pushNav();
-  render();
-}
-
-function clearPerson() {
-  activePerson = null;
-  document.getElementById('person-select').value = '';
-  selectedSubjects = [];
-  comparePeopleMode = false;
-  updatePersonBar();
-  filterSubjectList();
-  pushNav();
-  render();
-}
-
-function updatePersonBar() {
-  const bar = document.getElementById('person-active-bar');
-  const label = document.getElementById('person-active-name');
-  if (activePerson) {
-    bar.classList.add('visible');
-    label.textContent = `Showing: ${activePerson}`;
-  } else {
-    bar.classList.remove('visible');
-  }
-}
-
-// ─────────────────────────────────────────────
-// SELECTION
-// ─────────────────────────────────────────────
-function toggleSubject(abbr, multi) {
-  comparePeopleMode = false;   // picking a subject leaves the people-compare view
-  if (activePerson) {
-    const p = STUDENTS.find(x => x.name === activePerson);
-    if (!p.courses.some(c => c.a === abbr)) return;
-  }
-  if (multi) {
-    const idx = selectedSubjects.indexOf(abbr);
-    if (idx >= 0) selectedSubjects.splice(idx, 1);
-    else selectedSubjects.push(abbr);
-    haptic(8);
-    // Stay on the subjects list while building a comparison set on mobile.
-    pushNav();
-    render();
-  } else {
-    selectedSubjects = (selectedSubjects.length === 1 && selectedSubjects[0] === abbr) ? [] : [abbr];
-    if (isMobile() && selectedSubjects.length) activeTab = 'center';
-    haptic(8);
-    pushNav();
-    render();
-  }
-}
-
-function clearSelection() {
-  selectedSubjects = [];
-  highlightedStudent = null;
-  compareMode = false;
-  updateCompareToggle();
-  pushNav();
-  render();
-}
-
-// Jump to the comparison view from the sticky compare bar.
-function viewCompare() {
-  if (selectedSubjects.length < 1) return;
-  if (isMobile()) activeTab = 'center';
-  pushNav();
-  render();
-}
-
-// ─────────────────────────────────────────────
-// COMPARE MODE
-// ─────────────────────────────────────────────
-function toggleCompareMode() {
-  compareMode = !compareMode;
-  if (!compareMode && selectedSubjects.length > 1) {
-    // leaving compare mode keeps the comparison; nothing to clear
-  }
-  updateCompareToggle();
-  pushNav();
-  render();
-}
-
-function updateCompareToggle() {
-  const btn = document.getElementById('compare-toggle');
-  const label = document.getElementById('compare-toggle-label');
-  if (!btn) return;
-  btn.classList.toggle('active', compareMode);
-  label.textContent = compareMode ? 'Comparing — tap subjects to add' : 'Compare subjects';
-}
-
-function updateCompareBar() {
-  const bar = document.getElementById('compare-bar');
-  if (!bar) return;
-  const n = selectedSubjects.length;
-  const show = !comparePeopleMode && isMobile() && (compareMode || n > 1) && n >= 1;
-  bar.classList.toggle('visible', show);
-  if (show) {
-    document.getElementById('compare-bar-count').textContent = n;
-    bar.querySelector('.compare-bar-label').textContent =
-      n === 1 ? 'subject — add more to compare' : `subjects · ${selectedSubjects.join(' + ')}`;
-    document.getElementById('compare-bar-view').style.display = n > 1 ? '' : 'none';
-  }
-}
-
-// ─────────────────────────────────────────────
-// COMPARE TWO PEOPLE  (standalone, independent of the person filter)
-// ─────────────────────────────────────────────
-// Classes where BOTH students share the same subject AND the same section.
-function sharedClasses(nameA, nameB) {
-  const a = STUDENTS.find(x => x.name === nameA);
-  const b = STUDENTS.find(x => x.name === nameB);
-  if (!a || !b) return [];
-  return a.courses.filter(ca => b.courses.some(cb => cb.a === ca.a && cb.s === ca.s));
-}
-
-// Enter / leave the people-compare view (desktop button + mobile Compare tab).
-function enterComparePeople() {
-  comparePeopleMode = true;
-  selectedSubjects = [];
-  compareMode = false;
-  updateCompareToggle();
-  if (isMobile()) activeTab = 'center';
-  pushNav();
-  render();
-}
-function exitComparePeople() {
-  comparePeopleMode = false;
-  if (isMobile()) activeTab = 'center';
-  pushNav();
-  render();
-}
-function togglePeopleCompare() {
-  if (comparePeopleMode) exitComparePeople();
-  else enterComparePeople();
-}
-
-function updatePeopleToggle() {
-  const btn = document.getElementById('people-compare-toggle');
-  if (!btn) return;
-  btn.classList.toggle('active', comparePeopleMode);
-  document.getElementById('people-compare-label').textContent =
-    comparePeopleMode ? 'Comparing people — exit' : 'Compare two people';
-}
-
-// A person picked in one slot; rebuild the other slot's options (de-duped).
-function onComparePersonChange(slot, value) {
-  comparePeople[slot] = value || null;
-  const other = slot === 0 ? 1 : 0;
-  if (comparePeople[slot] && comparePeople[other] === comparePeople[slot]) comparePeople[other] = null;
-  pushNav();
-  render();
-}
-
-function swapComparePeople() {
-  comparePeople = [comparePeople[1], comparePeople[0]];
-  pushNav();
-  render();
-}
-
-// <option> list for a slot, excluding whoever is chosen in the other slot.
-function comparePersonOptions(slotValue, otherValue) {
-  let opts = '<option value="">— Select a person —</option>';
-  [...STUDENTS].sort((a,b) => a.name.localeCompare(b.name)).forEach(s => {
-    if (s.name === otherValue) return;
-    const sel = s.name === slotValue ? ' selected' : '';
-    opts += `<option value="${s.name}"${sel}>${s.name} (${s.roll})</option>`;
-  });
-  return opts;
-}
-
-function renderComparePeople() {
-  const [p1, p2] = comparePeople;
-  const shared = (p1 && p2) ? sharedClasses(p1, p2) : [];
-
-  const pickers = `
-    <div class="compare-people-pickers">
-      <div class="cp-picker">
-        <label>Person 1</label>
-        <select class="person-select" onchange="onComparePersonChange(0, this.value)">
-          ${comparePersonOptions(p1, p2)}
-        </select>
-      </div>
-      <button class="cp-swap" onclick="swapComparePeople()" title="Swap people" aria-label="Swap people">&#8644;</button>
-      <div class="cp-picker">
-        <label>Person 2</label>
-        <select class="person-select" onchange="onComparePersonChange(1, this.value)">
-          ${comparePersonOptions(p2, p1)}
-        </select>
-      </div>
-    </div>`;
-
-  let body;
-  if (!p1 || !p2) {
-    body = `
-      <div class="cp-empty">
-        <span class="cp-empty-icon">&#128101;</span>
-        Pick <strong>two people</strong> above to see every class they attend together —
-        same subject <em>and</em> same section.
-      </div>`;
-  } else if (shared.length === 0) {
-    body = `
-      <div class="intersection-bar"><strong>${p1}</strong> &amp; <strong>${p2}</strong> · no shared classes</div>
-      <div class="cp-empty">
-        <span class="cp-empty-icon">&#129335;</span>
-        <strong>${p1}</strong> and <strong>${p2}</strong> aren't in any class together
-        in the same section.
-      </div>`;
-  } else {
-    const rows = shared
-      .sort((a,b) => a.a.localeCompare(b.a))
-      .map(c => {
-        const co = courseObj(c.a);
-        const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
-        const badge = co.ms ? '<span class="ms-badge" style="flex-shrink:0">MS</span>'
-                            : co.iw ? '<span class="iw-badge" style="flex-shrink:0">IW</span>' : '';
-        return `<div class="course-row">
-          <span class="sec-pill ${secClass(c.s)}" style="flex-shrink:0">Sec ${c.s}</span>
-          <span style="font-weight:800;color:${col};min-width:58px">${c.a}</span>
-          <span style="color:var(--muted);flex:1">${co ? co.full : c.a}</span>
-          ${badge}
-        </div>`;
-      }).join('');
-    body = `
-      <div class="intersection-bar">
-        <strong>${p1}</strong> &amp; <strong>${p2}</strong> share
-        <strong>${shared.length}</strong> class${shared.length !== 1 ? 'es' : ''}
-        — same subject &amp; section
-      </div>
-      <div>
-        <div class="section-heading" style="margin:4px 0 8px">Classes you attend together</div>
-        <div class="cp-result-card">${rows}</div>
-      </div>`;
-  }
-
-  document.getElementById('center-panel').innerHTML = `
-    <div style="margin-bottom:4px">
-      <button class="back-to-home-btn" onclick="exitComparePeople()">&larr; Back to Overview</button>
-    </div>
-    <div>
-      <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px">Compare two people</div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">See the classes two classmates share — same subject and same section.</p>
-    </div>
-    ${pickers}
-    ${body}
-  `;
-}
-
-// Desktop right panel mirror of the shared-class list.
-function renderRosterComparePeople() {
-  document.getElementById('roster-title').textContent = 'Shared';
-  const [p1, p2] = comparePeople;
-  const list = document.getElementById('roster-list');
-  if (!p1 || !p2) {
-    list.innerHTML = `<div class="roster-empty">Pick two people to see shared classes</div>`;
-    return;
-  }
-  const shared = sharedClasses(p1, p2);
-  if (shared.length === 0) {
-    list.innerHTML = `<div class="roster-empty">No classes in the same section</div>`;
-    return;
-  }
-  let html = `<div style="font-size:10px;font-weight:700;color:var(--muted);padding:8px 6px 4px;text-transform:uppercase;letter-spacing:0.4px">${shared.length} shared class${shared.length !== 1 ? 'es' : ''}</div>`;
-  shared.sort((a,b) => a.a.localeCompare(b.a)).forEach(c => {
-    const co = courseObj(c.a);
-    const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
-    html += `<div class="roster-item" onclick="toggleSubject('${c.a}', false)">
-      <div class="r-sec ${secClass(c.s)}">${c.s}</div>
-      <div>
-        <div class="r-name" style="color:${col}">${c.a}</div>
-        <div class="r-roll">${co ? co.full.substring(0,28) + '…' : ''}</div>
-      </div>
-    </div>`;
-  });
-  list.innerHTML = html;
-}
-
-// ─────────────────────────────────────────────
-// MAIN RENDER
-// ─────────────────────────────────────────────
-function render() {
-  updateLeftHighlights();
-  updatePeopleToggle();
-  if (comparePeopleMode) {
-    renderComparePeople();
-    renderRosterComparePeople();
-  } else if (selectedSubjects.length === 0) {
-    renderDefault();
-    renderRosterDefault();
-  } else if (selectedSubjects.length === 1) {
-    renderSingleSubject(selectedSubjects[0]);
-    renderRoster(selectedSubjects[0]);
-  } else {
-    renderIntersection(selectedSubjects);
-    renderRosterIntersection(selectedSubjects);
-  }
-  applyTabDOM();
-  updateCompareBar();
-}
-
-function updateLeftHighlights() {
-  // On mobile the subjects tab always shows the full, tappable list (no dimming),
-  // so returning to it after viewing details never blocks re-selection.
-  const dimAllowed = !isMobile();
-  document.querySelectorAll('.subject-item').forEach(el => {
-    const abbr = el.dataset.abbr;
-    el.classList.remove('active','multi-selected','dimmed','compare-pick');
-    const picked = selectedSubjects.includes(abbr);
-    if (selectedSubjects.length === 1 && selectedSubjects[0] === abbr) el.classList.add('active');
-    else if (selectedSubjects.length > 1 && picked) el.classList.add('multi-selected');
-    else if (compareMode && picked) el.classList.add('compare-pick');
-    else if (selectedSubjects.length > 0 && dimAllowed) el.classList.add('dimmed');
-  });
-  const info = document.getElementById('selection-info');
-  if (selectedSubjects.length === 0) info.textContent = activePerson ? `Person: ${activePerson}` : 'No subject selected';
-  else if (selectedSubjects.length === 1) info.textContent = `Selected: ${selectedSubjects[0]}`;
-  else info.textContent = `Comparing: ${selectedSubjects.join(', ')}`;
-}
-
-// ─────────────────────────────────────────────
-// DEFAULT VIEW
-// ─────────────────────────────────────────────
-function renderDefault() {
-  const sameSec = personSameSectionAbbrs();
-  const visibleCourses = sameSec
-    ? COURSES.filter(c => sameSec.includes(c.abbr))
-    : [...COURSES];
-  const visibleCoursesSorted = [...visibleCourses].sort((a,b) => getEnrolledInCourse(b.abbr).length - getEnrolledInCourse(a.abbr).length);
-
-  const avgCourses = (STUDENTS.reduce((a,s) => a + s.courses.length, 0) / STUDENTS.length).toFixed(1);
-  const topCourse = COURSES.reduce((a,b) => getEnrolledInCourse(a.abbr).length > getEnrolledInCourse(b.abbr).length ? a : b);
-
-  const personLabel = activePerson ? `Showing courses for <strong>${activePerson}</strong>` : 'Tap a subject to explore classmates.';
-
-  let html = `
-    <div>
-      <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px">${activePerson ? activePerson + "'s Overview" : 'Group Overview'}</div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">${personLabel}</p>
-      <div class="stats-row">
-        <div class="stat-card"><strong>24</strong> Students</div>
-        <div class="stat-card"><strong>${visibleCoursesSorted.length}</strong> ${activePerson ? 'My courses' : 'Courses'}</div>
-        <div class="stat-card"><strong>${topCourse.abbr}</strong> Most shared (${getEnrolledInCourse(topCourse.abbr).length}/24)</div>
-        <div class="stat-card"><strong>${avgCourses}</strong> Avg courses/student</div>
-      </div>
-    </div>
-    <div class="legend-row">
-      <strong>Legend:</strong>
-      <div class="leg"><div class="leg-dot" style="background:var(--ms)"></div> Management Simulation</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--teal)"></div> Elective</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--orange)"></div> Industry Workshop</div>
-      <div class="leg"><div class="leg-dot" style="background:transparent;border:1px dashed #cbd5e1"></div> Not enrolled</div>
-    </div>
-    <div class="heatmap-container-wrapper">
-      <div class="scroll-indicator">
-        <span class="scroll-icon">↔</span> Swipe horizontally to explore courses
-      </div>
-      <div class="mini-heatmap-wrap">
-        <h3>${activePerson ? activePerson + "'s subjects — who else is in each class" : 'Enrollment Heatmap — tap any cell to explore'}</h3>
-        <div class="hm-col-labels" id="hm-col-labels"></div>
-        <div class="mini-heatmap" id="mini-heatmap"></div>
-      </div>
-    </div>
-  `;
-
-  document.getElementById('center-panel').innerHTML = html;
-  buildMiniHeatmap(visibleCoursesSorted);
-}
-
-function buildMiniHeatmap(coursesSorted) {
-  const labels = document.getElementById('hm-col-labels');
-  labels.innerHTML = ''; // Clear previous labels
+/* ── HEATMAP RENDERING ── */
+function renderHeatmap() {
+  const tbl = document.getElementById('heatmap-table');
   
-  // Inject sticky spacer for student names alignment
-  const spacer = document.createElement('div');
-  spacer.className = 'hm-header-spacer';
-  labels.appendChild(spacer);
-
-  coursesSorted.forEach(c => {
-    const d = document.createElement('div');
-    d.className = 'hm-col-label' + (c.ms ? ' ms-label' : c.iw ? ' iw-label' : '');
-    d.textContent = c.abbr;
-    d.title = c.full;
-    d.dataset.tip = `${c.abbr} — ${c.full}`;
-    d.onclick = () => toggleSubject(c.abbr, compareMode);
-    labels.appendChild(d);
+  let headerHtml = '<tr><th class="stu-col">Malcomm Member</th>';
+  COURSES.forEach(c => {
+    headerHtml += `<th onclick="openCourseModal('${c.abbr}')" title="${c.full}">${c.abbr}</th>`;
   });
+  headerHtml += '</tr>';
 
-  const hm = document.getElementById('mini-heatmap');
-  hm.innerHTML = ''; // Clear previous heatmap rows
-  const studentsOrder = activePerson
-    ? (() => {
-        const p = STUDENTS.find(s => s.name === activePerson);
-        const others = STUDENTS.filter(s =>
-          s.name !== activePerson &&
-          p.courses.some(pc => s.courses.some(sc => sc.a === pc.a && sc.s === pc.s))
-        );
-        return [p, ...others];
-      })()
-    : STUDENTS;
-
-  studentsOrder.forEach(s => {
-    if (!s) return;
-    const row = document.createElement('div');
-    row.className = 'hm-row' + (activePerson === s.name ? ' active-row' : '');
-
-    const nameDiv = document.createElement('div');
-    nameDiv.className = 'hm-name' + (activePerson === s.name ? ' person-match' : '');
-    nameDiv.textContent = s.name;
-    nameDiv.title = `${s.name} — ${s.courses.length} courses`;
-    nameDiv.onclick = () => openStudentModal(s.name);
-    row.appendChild(nameDiv);
-
-    coursesSorted.forEach(c => {
-      const cell = document.createElement('div');
-      const enrollment = s.courses.find(x => x.a === c.abbr);
-
-      if (enrollment) {
-        cell.className = 'hm-cell ' + (c.ms ? 'ms' : c.iw ? 'iw' : 'e');
-        cell.textContent = enrollment.s;
-        cell.title = `${s.name} · ${c.abbr} · Sec ${enrollment.s}\n${c.full}`;
-        cell.dataset.tip = `${s.name} · ${c.abbr} · Sec ${enrollment.s}<br><span style="opacity:.7">${c.full}</span>`;
-        cell.onclick = () => toggleSubject(c.abbr, compareMode);
+  let rowsHtml = '';
+  STUDENTS.forEach(s => {
+    rowsHtml += `<tr><td class="stu-col" onclick="openMemberModal('${s.roll}')">${s.name}</td>`;
+    COURSES.forEach(c => {
+      const en = s.courses.find(x => x.a === c.abbr);
+      if (en) {
+        rowsHtml += `<td><span class="hm-cell-active sec-${en.s}" onclick="openCourseModal('${c.abbr}')">Sec ${en.s}</span></td>`;
       } else {
-        cell.className = 'hm-cell';
-        cell.title = `${s.name} — not enrolled in ${c.abbr}`;
-        cell.dataset.tip = `${s.name} — not enrolled in ${c.abbr}`;
+        rowsHtml += `<td style="color:var(--md-outline)">·</td>`;
       }
-      row.appendChild(cell);
     });
-    hm.appendChild(row);
-  });
-}
-
-// ─────────────────────────────────────────────
-// SINGLE SUBJECT VIEW
-// ─────────────────────────────────────────────
-function renderSingleSubject(abbr) {
-  const c = courseObj(abbr);
-  const allEnrolled = getEnrolledInCourse(abbr);
-
-  const sections = {};
-  allEnrolled.forEach(s => {
-    const sec = getSectionForStudent(s.name, abbr);
-    if (!sections[sec]) sections[sec] = [];
-    sections[sec].push(s.name);
+    rowsHtml += '</tr>';
   });
 
-  const titleBarCls = c.ms ? 'ms-subject' : c.iw ? 'iw-subject' : '';
-  const badge = c.ms
-    ? '<div class="ms-badge">Management Simulation</div>'
-    : c.iw ? '<div class="iw-badge">Industry Workshop</div>' : '';
-
-  const enrolledCountColor = c.ms ? 'var(--ms)' : c.iw ? 'var(--orange)' : 'var(--teal)';
-
-  let secCardsHtml = Object.entries(sections).sort().map(([sec, names]) => {
-    const chips = names.sort().map(n => {
-      const isSelf = activePerson === n;
-      const cls = isSelf ? 'person-self' : (highlightedStudent === n ? 'highlighted' : '');
-      return `<span class="student-chip ${cls}" onclick="openStudentModal('${n}')">${isSelf ? '&#9733; ' : ''}${n}</span>`;
-    }).join('');
-    return `
-      <div class="section-card">
-        <h3><span class="sec-pill ${secClass(sec)}">Sec ${sec}</span> ${names.length} student${names.length>1?'s':''}</h3>
-        <div>${chips}</div>
-      </div>`;
-  }).join('');
-
-  document.getElementById('center-panel').innerHTML = `
-    <div style="margin-bottom:12px">
-      <button class="back-to-home-btn" onclick="clearSelection()">&larr; Back to Heatmap Overview</button>
-    </div>
-    <div class="subject-title-bar ${titleBarCls}">
-      <div class="stb-left">
-        <h2>${abbr} — ${c.full}</h2>
-        <p>${allEnrolled.length} of 24 group members enrolled · ${Object.keys(sections).length} section(s)
-        ${activePerson ? ` · <strong style="color:var(--teal)">You are in Sec ${getSectionForStudent(activePerson, abbr)}</strong>` : ''}</p>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        ${badge}
-        <div class="enrolled-count" style="color:${enrolledCountColor}">${allEnrolled.length}<span>students</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="section-heading">Who sits where</div>
-      <div class="section-grid">${secCardsHtml}</div>
-    </div>
-  `;
+  tbl.innerHTML = headerHtml + rowsHtml;
 }
 
-// ─────────────────────────────────────────────
-// INTERSECTION VIEW
-// ─────────────────────────────────────────────
-function renderIntersection(abbrs) {
-  const common = STUDENTS.filter(s => abbrs.every(abbr => s.courses.some(c => c.a === abbr)));
-
-  let breakdownHtml = '';
-  if (common.length === 0) {
-    breakdownHtml = `<p style="font-size:13px;color:var(--muted);padding:12px 0">No student from the group is enrolled in all selected subjects.</p>`;
-  } else {
-    breakdownHtml = `
-      <div style="background:#fff;border-radius:10px;box-shadow:0 1px 5px rgba(0,0,0,0.07);padding:14px 16px;overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:12px;">
-          <thead>
-            <tr>
-              <th style="text-align:left;padding:6px 10px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--border)">Student</th>
-              ${abbrs.map(a => {
-                const co = courseObj(a);
-                const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
-                return `<th style="text-align:center;padding:6px 10px;color:${col};font-weight:700;border-bottom:2px solid var(--border)">${a}</th>`;
-              }).join('')}
-            </tr>
-          </thead>
-          <tbody>
-            ${common.map(s => {
-              const isSelf = activePerson === s.name;
-              return `<tr style="border-bottom:1px solid var(--border);${isSelf?'background:var(--teal-light)':''}">
-                <td style="padding:8px 10px">
-                  <span class="student-chip ${isSelf?'person-self':''}" onclick="openStudentModal('${s.name}')" style="margin:0">${isSelf?'&#9733; ':''}${s.name}</span>
-                  <div style="font-size:9px;color:var(--muted);margin-top:2px;padding-left:4px">${s.roll}</div>
-                </td>
-                ${abbrs.map(a => {
-                  const sec = getSectionForStudent(s.name, a);
-                  return `<td style="text-align:center;padding:8px 10px"><span class="sec-pill ${secClass(sec)}" style="display:inline-block">Sec ${sec}</span></td>`;
-                }).join('')}
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  }
-
-  document.getElementById('center-panel').innerHTML = `
-    <div style="margin-bottom:12px">
-      <button class="back-to-home-btn" onclick="clearSelection()">&larr; Back to Heatmap Overview</button>
-    </div>
-    <div class="intersection-bar">
-      Comparing: ${abbrs.map(a => `<strong>${a}</strong>`).join(' + ')} · ${common.length} student${common.length!==1?'s':''} enrolled in all selected subjects
-    </div>
-    <div>
-      <div class="section-heading" style="margin-bottom:8px">Students in all selected subjects</div>
-      ${breakdownHtml}
-    </div>
-  `;
+/* ── COURSES DIRECTORY RENDERING ── */
+function onCourseSearch() {
+  renderCourses();
 }
 
-// ─────────────────────────────────────────────
-// ROSTER PANEL
-// ─────────────────────────────────────────────
-function renderRosterDefault() {
-  document.getElementById('roster-title').textContent = 'Roster';
-  if (activePerson) {
-    const p = STUDENTS.find(x => x.name === activePerson);
-    const sameSec = personSameSectionAbbrs();
-    const filteredCourses = p.courses.filter(c => sameSec.includes(c.a));
-    let html = `<div style="font-size:10px;font-weight:700;color:var(--muted);padding:8px 6px 4px;text-transform:uppercase;letter-spacing:0.4px">${filteredCourses.length} shared subjects</div>`;
-    filteredCourses.forEach(c => {
-      const co = courseObj(c.a);
-      const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
-      html += `<div class="roster-item" onclick="toggleSubject('${c.a}', false)">
-        <div class="r-sec ${secClass(c.s)}">${c.s}</div>
-        <div>
-          <div class="r-name" style="color:${col}">${c.a}</div>
-          <div class="r-roll">${co ? co.full.substring(0,28)+'…' : ''}</div>
-        </div>
-      </div>`;
-    });
-    document.getElementById('roster-list').innerHTML = html;
-  } else {
-    document.getElementById('roster-list').innerHTML = `<div class="roster-empty">Select a subject to see enrolled students</div>`;
-  }
+function onMemberFilterChange() {
+  haptic(8);
+  selectedMemberFilter = document.getElementById('course-member-filter').value;
+  renderCourses();
 }
 
-function renderRoster(abbr) {
-  document.getElementById('roster-title').textContent = abbr;
-  const enrolled = getEnrolledInCourse(abbr);
-  const bySection = {};
-  enrolled.forEach(s => {
-    const sec = getSectionForStudent(s.name, abbr);
-    if (!bySection[sec]) bySection[sec] = [];
-    bySection[sec].push(s);
+function renderCourses() {
+  const q = document.getElementById('course-search-input').value.toLowerCase().trim();
+  const grid = document.getElementById('course-grid-container');
+  grid.innerHTML = '';
+
+  const filtered = COURSES.filter(c => {
+    // Search query match
+    const matchesQ = !q || c.full.toLowerCase().includes(q) ||
+                     c.abbr.toLowerCase().includes(q) ||
+                     (c.profs && c.profs.some(p => p && p.toLowerCase().includes(q))) ||
+                     (c.gcCodes && Object.values(c.gcCodes).some(code => code.toLowerCase().includes(q)));
+
+    // Member filter match
+    let matchesMember = true;
+    if (selectedMemberFilter) {
+      const targetStudent = STUDENTS.find(s => s.roll === selectedMemberFilter);
+      matchesMember = targetStudent ? targetStudent.courses.some(x => x.a === c.abbr) : false;
+    }
+
+    return matchesQ && matchesMember;
   });
 
-  let html = '';
-  Object.entries(bySection).sort().forEach(([sec, students]) => {
-    html += `<div style="font-size:10px;font-weight:700;color:var(--muted);padding:8px 6px 4px;text-transform:uppercase;letter-spacing:0.4px">Section ${sec}</div>`;
-    students.sort((a,b) => a.name.localeCompare(b.name)).forEach(s => {
-      const isSelf = activePerson === s.name;
-      html += `<div class="roster-item ${isSelf ? 'person-self' : (highlightedStudent===s.name?'highlighted':'')}" onclick="openStudentModal('${s.name}')">
-        <div class="r-sec ${secClass(sec)}">${sec}</div>
-        <div>
-          <div class="r-name">${isSelf ? '&#9733; ' : ''}${s.name}</div>
-          <div class="r-roll">${s.roll}</div>
-        </div>
-      </div>`;
-    });
-  });
-
-  document.getElementById('roster-list').innerHTML = html;
-}
-
-function renderRosterIntersection(abbrs) {
-  document.getElementById('roster-title').textContent = 'Common';
-  const common = STUDENTS.filter(s => abbrs.every(abbr => s.courses.some(c => c.a === abbr)));
-  if (common.length === 0) {
-    document.getElementById('roster-list').innerHTML = `<div class="roster-empty">No student in all selected subjects</div>`;
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--md-text-muted);font-weight:600">No courses matching your filter.</div>';
     return;
   }
-  let html = `<div style="font-size:10px;font-weight:700;color:var(--muted);padding:8px 6px 4px;text-transform:uppercase;letter-spacing:0.4px">In all ${abbrs.length} subjects</div>`;
-  common.sort((a,b) => a.name.localeCompare(b.name)).forEach(s => {
-    const isSelf = activePerson === s.name;
-    html += `<div class="roster-item ${isSelf?'person-self':''}" onclick="openStudentModal('${s.name}')">
-      <div>
-        <div class="r-name">${isSelf ? '&#9733; ' : ''}${s.name}</div>
-        <div class="r-roll">${s.roll}</div>
+
+  filtered.forEach(c => {
+    const typeCls = c.iw ? 'iw' : 'elective';
+    const typeLbl = c.iw ? 'Industry Workshop' : 'Elective';
+    const profStr = c.profs && c.profs.length ? c.profs.join(' & ') : 'Faculty TBA';
+
+    // Check if the selected member is taking this course
+    let memberSecBadge = '';
+    if (selectedMemberFilter) {
+      const targetStudent = STUDENTS.find(s => s.roll === selectedMemberFilter);
+      const en = targetStudent ? targetStudent.courses.find(x => x.a === c.abbr) : null;
+      if (en) {
+        memberSecBadge = `<span class="cc-chip enrolled-badge">Enrolled: Sec ${en.s}</span>`;
+      }
+    }
+
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    card.onclick = () => openCourseModal(c.abbr);
+    card.innerHTML = `
+      <div class="cc-top">
+        <span class="cc-abbr">${c.abbr}</span>
+        <span class="cc-type-badge ${typeCls}">${typeLbl}</span>
       </div>
-    </div>`;
+      <div class="cc-title">${c.full}</div>
+      <div class="cc-prof">👨‍🏫 ${profStr}</div>
+      <div class="cc-chips">
+        <span class="cc-chip">👥 ${c.totalMalcomm} Malcomm</span>
+        ${memberSecBadge}
+      </div>
+    `;
+    grid.appendChild(card);
   });
-  document.getElementById('roster-list').innerHTML = html;
 }
 
-// ─────────────────────────────────────────────
-// STUDENT MODAL
-// ─────────────────────────────────────────────
-// Low-level: fill + show the sheet. No history side effects.
-function openModalDOM(name) {
-  const s = STUDENTS.find(x => x.name === name);
+let modalZCounter = 100;
+function bringToFront(overlay) {
+  modalZCounter += 5;
+  overlay.style.zIndex = modalZCounter;
+}
+
+function closeCourseModalOnly() {
+  haptic(8);
+  document.getElementById('course-modal').classList.remove('open');
+}
+
+function closeMemberModalOnly() {
+  haptic(8);
+  document.getElementById('member-modal').classList.remove('open');
+}
+
+/* ── COURSE DETAIL BOTTOM SHEET (PRIORITIZED: MALCOMM ENROLLED FIRST!) ── */
+function openCourseModal(abbr, fromMemberRoll = null) {
+  haptic(10);
+  const c = COURSES.find(x => x.abbr === abbr);
+  if (!c) return;
+
+  const overlay = document.getElementById('course-modal');
+  bringToFront(overlay);
+
+  const profStr = c.profs && c.profs.length ? c.profs.join(' & ') : 'Faculty TBA';
+
+  // Back button if opened from member modal
+  let backBtnHtml = '';
+  if (fromMemberRoll) {
+    const parentMember = STUDENTS.find(s => s.roll === fromMemberRoll);
+    if (parentMember) {
+      backBtnHtml = `
+        <button class="modal-back-btn" onclick="closeCourseModalOnly()">
+          <span>&larr;</span> Back to ${parentMember.name}'s Schedule
+        </button>
+      `;
+    }
+  }
+
+  // 1. MALCOMM ENROLLED (Option #1 Priority)
+  let malcommSectionsHtml = '';
+  if (c.malcommEnrolled && Object.keys(c.malcommEnrolled).length > 0) {
+    Object.keys(c.malcommEnrolled).sort().forEach(sec => {
+      const members = c.malcommEnrolled[sec];
+      const chips = members.map(m => `
+        <span class="member-chip" onclick="openMemberModal('${m.roll}', '${c.abbr}')">${m.name}</span>
+      `).join('');
+      malcommSectionsHtml += `
+        <div class="sec-enrolled-group">
+          <div class="sec-group-title">Section ${sec} (${members.length} member${members.length !== 1 ? 's' : ''})</div>
+          <div class="member-chip-wrap">${chips}</div>
+        </div>
+      `;
+    });
+  } else {
+    malcommSectionsHtml = '<div style="font-size:12px;color:var(--md-text-muted);font-weight:600">No Malcomm members enrolled in this course.</div>';
+  }
+
+  // 2. Google Classroom Codes
+  let gcHtml = '';
+  if (c.gcCodes && Object.keys(c.gcCodes).length > 0) {
+    Object.entries(c.gcCodes).forEach(([sec, code]) => {
+      gcHtml += `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <span>Section ${sec} Code: <strong style="font-family:monospace;font-size:13.5px;color:var(--md-primary)">${code}</strong></span>
+          <button class="btn-pill" onclick="copyText('${code}', 'GC Code')">📋 Copy</button>
+        </div>
+      `;
+    });
+  } else {
+    gcHtml = '<div style="color:var(--md-text-muted)">Code pending faculty announcement</div>';
+  }
+
+  // 3. Zoom Link
+  let zoomHtml = '';
+  if (c.zoom) {
+    zoomHtml = `
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div>Studio: <strong>${c.zoom.studio}</strong> · Passcode: <strong style="font-family:monospace">${c.zoom.password}</strong></div>
+        <div style="font-size:11px;color:var(--md-text-muted)">Meeting ID: ${c.zoom.meetingId}</div>
+        <a href="${c.zoom.link}" target="_blank" class="btn-pill" style="align-self:flex-start">🚀 Launch Zoom Class</a>
+      </div>
+    `;
+  } else {
+    zoomHtml = '<div style="color:var(--md-text-muted)">In-person on-campus class</div>';
+  }
+
+  // 4. CR Details
+  let crHtml = '';
+  if (c.cr && Object.keys(c.cr).length > 0) {
+    Object.entries(c.cr).forEach(([sec, info]) => {
+      crHtml += `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <div>
+            Sec ${sec} CR: <strong>${info.name}</strong><br>
+            <span style="font-size:11px;color:var(--md-text-muted)">${info.phone} ${info.remarks ? '('+info.remarks+')' : ''}</span>
+          </div>
+          <a href="tel:${info.phone}" class="btn-pill">📞 Call</a>
+        </div>
+      `;
+    });
+  } else {
+    crHtml = '<div style="color:var(--md-text-muted)">Class representative TBA</div>';
+  }
+
+  // 5. TA & AA
+  let taHtml = (c.taAa && (c.taAa.aa || c.taAa.ta))
+    ? `AA: ${c.taAa.aa || 'None'} · TA: ${c.taAa.ta || 'None'}`
+    : 'None assigned';
+
+  document.getElementById('course-modal-content').innerHTML = `
+    ${backBtnHtml}
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--md-text)">${c.abbr} — ${c.full}</h2>
+      <div style="font-size:12px;color:var(--md-text-muted);font-weight:600;margin-top:2px">👨‍🏫 ${profStr}</div>
+    </div>
+
+    <!-- PRIORITY #1: MALCOMM ENROLLED -->
+    <div class="malcomm-enrolled-section">
+      <div class="me-header">
+        <h3>Malcomm Enrolled</h3>
+        <span class="btn-pill" style="font-size:10.5px">${c.totalMalcomm} Enrolled</span>
+      </div>
+      ${malcommSectionsHtml}
+    </div>
+
+    <!-- METADATA BLOCKS -->
+    <div class="modal-info-block">
+      <strong>💻 Google Classroom Code</strong>
+      ${gcHtml}
+    </div>
+
+    <div class="modal-info-block">
+      <strong>🎥 Zoom Studio Link</strong>
+      ${zoomHtml}
+    </div>
+
+    <div class="modal-info-block">
+      <strong>🗣️ Class Representative (CR)</strong>
+      ${crHtml}
+    </div>
+
+    <div class="modal-info-block">
+      <strong>🎓 TA &amp; Academic Associate</strong>
+      <div style="font-size:11.5px;color:var(--md-text)">${taHtml}</div>
+    </div>
+  `;
+
+  overlay.classList.add('open');
+}
+
+/* ── MEMBER PROFILE BOTTOM SHEET ── */
+function openMemberModal(roll, fromCourseAbbr = null) {
+  haptic(10);
+  const s = STUDENTS.find(x => x.roll === roll);
   if (!s) return;
-  modalStudent = name;
-  highlightedStudent = name;
-  document.getElementById('modal-name').textContent = s.name;
-  document.getElementById('modal-roll').textContent = `${s.roll} · ${s.courses.length} courses this term`;
-  document.getElementById('modal-courses').innerHTML = s.courses.map(c => {
-    const co = courseObj(c.a);
-    const col = co.ms ? 'var(--ms)' : co.iw ? 'var(--orange)' : 'var(--teal)';
-    const badge = co.ms ? '<span class="ms-badge" style="flex-shrink:0">MS</span>'
-                        : co.iw ? '<span class="iw-badge" style="flex-shrink:0">IW</span>' : '';
-    return `<div class="course-row">
-      <span class="sec-pill ${secClass(c.s)}" style="flex-shrink:0">Sec ${c.s}</span>
-      <span style="font-weight:800;color:${col};min-width:58px">${c.a}</span>
-      <span style="color:var(--muted);flex:1">${co ? co.full : c.a}</span>
-      ${badge}
-    </div>`;
+
+  const overlay = document.getElementById('member-modal');
+  bringToFront(overlay);
+
+  // Back button if opened from course modal
+  let backBtnHtml = '';
+  if (fromCourseAbbr) {
+    backBtnHtml = `
+      <button class="modal-back-btn" onclick="closeMemberModalOnly()">
+        <span>&larr;</span> Back to ${fromCourseAbbr} Course
+      </button>
+    `;
+  }
+
+  let rowsHtml = s.courses.map(c => {
+    const co = COURSES.find(x => x.abbr === c.a);
+    const prof = co && co.profs ? co.profs.join(' & ') : '';
+    return `
+      <div class="dir-item" onclick="openCourseModal('${c.a}', '${s.roll}')" style="cursor:pointer">
+        <div class="dir-info">
+          <div class="dir-title"><span class="sec-pill sec-${c.s}">Sec ${c.s}</span> ${c.a} — ${co ? co.full : ''}</div>
+          <div class="dir-sub">👨‍🏫 ${prof}</div>
+        </div>
+        <button class="btn-pill" onclick="event.stopPropagation(); openCourseModal('${c.a}', '${s.roll}')">Details</button>
+      </div>
+    `;
   }).join('');
-  const card = document.getElementById('modal-card');
-  card.style.transform = '';
-  card.classList.remove('dragging');
-  document.getElementById('student-modal').classList.add('open');
+
+  document.getElementById('member-modal-content').innerHTML = `
+    ${backBtnHtml}
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:18px;font-weight:800">${s.name}</h2>
+      <div style="font-size:12px;color:var(--md-text-muted);font-weight:600;margin-top:2px">${s.roll} · ${s.courses.length} Courses in Term V</div>
+    </div>
+    <div style="font-size:12px;font-weight:800;color:var(--md-primary);text-transform:uppercase;letter-spacing:0.5px">Enrolled Schedule</div>
+    <div style="display:flex;flex-direction:column;gap:8px">${rowsHtml}</div>
+  `;
+
+  overlay.classList.add('open');
 }
 
-function closeModalDOM() {
-  modalStudent = null;
-  highlightedStudent = null;
-  const card = document.getElementById('modal-card');
-  card.style.transform = '';
-  card.classList.remove('dragging');
-  document.getElementById('student-modal').classList.remove('open');
+/* ── COMPARE MEMBERS ENGINE ── */
+function swapCompareMembers() {
+  haptic(10);
+  const m1 = document.getElementById('cmp-m1');
+  const m2 = document.getElementById('cmp-m2');
+  const temp = m1.value;
+  m1.value = m2.value;
+  m2.value = temp;
+  renderCompareView();
 }
 
-// User opening a student: a forward navigation step.
-function openStudentModal(name) {
-  if (!STUDENTS.some(x => x.name === name)) return;
-  openModalDOM(name);
-  pushNav();
-  render();
-}
+function renderCompareView() {
+  const r1 = document.getElementById('cmp-m1').value;
+  const r2 = document.getElementById('cmp-m2').value;
+  const container = document.getElementById('compare-results-container');
 
-function closeModal(e) {
-  if (e.target === document.getElementById('student-modal')) closeModalBtn();
-}
-// Closing the sheet = go back one history step (the entry where it was closed).
-function closeModalBtn() {
-  if (modalStudent && history.state && history.state.snap && history.state.snap.modalStudent) {
-    history.back();
-  } else {
-    closeModalDOM();
-    render();
-    persist();
-  }
-}
-
-// ─────────────────────────────────────────────
-// HAPTICS + TAP-TO-REVEAL TOOLTIPS
-// ─────────────────────────────────────────────
-function haptic(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms || 8); } catch (e) {} } }
-
-let tipTimer = null;
-function showTipFor(el, x, y) {
-  const tip = document.getElementById('tooltip');
-  const text = el.dataset.tip;
-  if (!text) return;
-  tip.innerHTML = text;
-  tip.style.display = 'block';
-  // Position above the touch point, clamped to viewport.
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  let left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
-  let top = y - h - 14;
-  if (top < 8) top = y + 18;
-  tip.style.left = left + 'px';
-  tip.style.top = top + 'px';
-  clearTimeout(tipTimer);
-  tipTimer = setTimeout(() => { tip.style.display = 'none'; }, 1800);
-}
-
-// On touch devices, reveal the (otherwise hover-only) detail on tap.
-document.addEventListener('touchstart', e => {
-  const el = e.target.closest('[data-tip]');
-  if (!el) return;
-  const t = e.touches[0];
-  showTipFor(el, t.clientX, t.clientY);
-}, { passive: true });
-
-// ─────────────────────────────────────────────
-// SWIPE-DOWN TO DISMISS BOTTOM SHEET
-// ─────────────────────────────────────────────
-(function setupSheetSwipe() {
-  const card = document.getElementById('modal-card');
-  let startY = 0, dy = 0, dragging = false;
-
-  function canStart(target) {
-    // Only start a downward drag from the handle, or when the sheet is scrolled to top.
-    return isMobile() && (target.closest('.modal-drag-handle') || card.scrollTop <= 0);
-  }
-  card.addEventListener('touchstart', e => {
-    if (!canStart(e.target)) return;
-    startY = e.touches[0].clientY; dy = 0; dragging = true;
-    card.classList.add('dragging');
-  }, { passive: true });
-  card.addEventListener('touchmove', e => {
-    if (!dragging) return;
-    dy = e.touches[0].clientY - startY;
-    if (dy < 0) dy = 0;                       // only follow downward drags
-    card.style.transform = `translateY(${dy}px)`;
-  }, { passive: true });
-  card.addEventListener('touchend', () => {
-    if (!dragging) return;
-    dragging = false;
-    card.classList.remove('dragging');
-    if (dy > 110) { haptic(12); closeModalBtn(); }
-    else card.style.transform = '';           // snap back
-  });
-})();
-
-// ─────────────────────────────────────────────
-// KEYBOARD
-// ─────────────────────────────────────────────
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (document.getElementById('student-modal').classList.contains('open')) closeModalBtn();
-    else if (selectedSubjects.length || activePerson || comparePeopleMode) history.back();
-  }
-});
-
-// ─────────────────────────────────────────────
-// RESPONSIVE RESIZE
-// ─────────────────────────────────────────────
-window.addEventListener('resize', () => {
-  applyTabDOM();
-  updateCompareBar();
-});
-
-// ─────────────────────────────────────────────
-// HISTORY: back gesture / button walks back through the app
-// ─────────────────────────────────────────────
-let exitArmed = false, exitTimer = null;
-
-window.addEventListener('popstate', e => {
-  const st = e.state;
-  if (st && st.trap) {
-    // We've hit the bottom sentinel — the user is trying to leave the app.
-    if (exitArmed) { history.back(); return; }   // second press: actually leave
-    exitArmed = true;
-    showExitToast();
-    clearTimeout(exitTimer);
-    exitTimer = setTimeout(() => { exitArmed = false; }, 2000);
-    // Re-push the live view so the app stays put.
-    history.pushState({ app: true, snap: getSnapshot() }, '');
+  if (!r1 || !r2) {
+    container.innerHTML = `
+      <div class="compare-card-group" style="text-align:center;padding:24px;color:var(--md-text-muted)">
+        <div style="font-size:24px;margin-bottom:6px">👥</div>
+        <div style="font-weight:700;font-size:13px">Select two Malcomm members above</div>
+        <div style="font-size:11.5px;margin-top:2px">Compare will find the classes you attend in the same section.</div>
+      </div>
+    `;
     return;
   }
-  if (st && st.app && st.snap) {
-    applySnapshot(st.snap);
-  } else {
-    applySnapshot(getSnapshot());
+
+  if (r1 === r2) {
+    container.innerHTML = `
+      <div class="compare-card-group" style="text-align:center;padding:20px;color:var(--md-text-muted)">
+        Please select two different Malcomm members to compare.
+      </div>
+    `;
+    return;
   }
+
+  const s1 = STUDENTS.find(x => x.roll === r1);
+  const s2 = STUDENTS.find(x => x.roll === r2);
+
+  // Exact same section
+  const sameSection = s1.courses.filter(c1 => s2.courses.some(c2 => c2.a === c1.a && c2.s === c1.s));
+
+  // Same subject, different section
+  const diffSection = s1.courses.filter(c1 => s2.courses.some(c2 => c2.a === c1.a && c2.s !== c1.s));
+
+  let sameSecHtml = '';
+  if (sameSection.length > 0) {
+    sameSecHtml = sameSection.map(c => {
+      const co = COURSES.find(x => x.abbr === c.a);
+      const prof = co && co.profs ? co.profs.join(' & ') : '';
+      return `
+        <div class="compare-item-row" onclick="openCourseModal('${c.a}')">
+          <div class="cir-left">
+            <div class="cir-badge-row">
+              <span class="sec-pill sec-${c.s}">Sec ${c.s}</span>
+              <span class="cir-title">${c.a} — ${co ? co.full : ''}</span>
+            </div>
+            <div class="cir-prof">👨‍🏫 ${prof}</div>
+          </div>
+          <button class="btn-pill">View</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let diffSecHtml = '';
+  if (diffSection.length > 0) {
+    diffSecHtml = diffSection.map(c1 => {
+      const c2 = s2.courses.find(x => x.a === c1.a);
+      const co = COURSES.find(x => x.abbr === c1.a);
+      return `
+        <div class="compare-item-row" onclick="openCourseModal('${c1.a}')">
+          <div class="cir-left">
+            <div class="cir-badge-row">
+              <span class="sec-pill sec-${c1.s}">${s1.name}: Sec ${c1.s}</span>
+              <span class="sec-pill sec-${c2.s}">${s2.name}: Sec ${c2.s}</span>
+            </div>
+            <div class="cir-title" style="margin-top:2px">${c1.a} — ${co ? co.full : ''}</div>
+          </div>
+          <button class="btn-pill">View</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let outputHtml = '';
+
+  if (sameSection.length > 0) {
+    outputHtml += `
+      <div class="compare-card-group">
+        <h4>🎉 Attend Together (${sameSection.length} Classes in Same Section)</h4>
+        <div style="display:flex;flex-direction:column;gap:8px">${sameSecHtml}</div>
+      </div>
+    `;
+  } else {
+    outputHtml += `
+      <div class="compare-card-group" style="padding:18px;text-align:center;color:var(--md-text-muted)">
+        <strong>${s1.name}</strong> and <strong>${s2.name}</strong> do not share any classes in the same section.
+      </div>
+    `;
+  }
+
+  if (diffSection.length > 0) {
+    outputHtml += `
+      <div class="compare-card-group">
+        <h4>⚠️ Same Course, Different Sections (${diffSection.length})</h4>
+        <div style="display:flex;flex-direction:column;gap:8px">${diffSecHtml}</div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = outputHtml;
+}
+
+/* ── DIRECTORY RENDERING ── */
+function renderDirectory() {
+  // 1. Zoom Links
+  const zWrap = document.getElementById('dir-zoom-list');
+  let zHtml = '';
+  COURSES.filter(c => c.zoom).forEach(c => {
+    zHtml += `
+      <div class="dir-item">
+        <div class="dir-info">
+          <div class="dir-title">${c.abbr} — ${c.full}</div>
+          <div class="dir-sub">Studio ${c.zoom.studio} · Password: <strong>${c.zoom.password}</strong> · ID: ${c.zoom.meetingId}</div>
+        </div>
+        <a href="${c.zoom.link}" target="_blank" class="btn-pill">🚀 Launch</a>
+      </div>
+    `;
+  });
+  zWrap.innerHTML = zHtml;
+
+  // 2. Google Classroom Codes
+  const gcWrap = document.getElementById('dir-gc-list');
+  let gcHtml = '';
+  COURSES.filter(c => c.gcCodes && Object.keys(c.gcCodes).length > 0).forEach(c => {
+    Object.entries(c.gcCodes).forEach(([sec, code]) => {
+      gcHtml += `
+        <div class="dir-item">
+          <div class="dir-info">
+            <div class="dir-title">${c.abbr} (Sec ${sec}) — ${c.full}</div>
+            <div class="dir-sub" style="font-family:monospace;font-size:12.5px;font-weight:700;color:var(--md-primary)">${code}</div>
+          </div>
+          <button class="btn-pill" onclick="copyText('${code}', 'GC Code')">📋 Copy</button>
+        </div>
+      `;
+    });
+  });
+  gcWrap.innerHTML = gcHtml;
+
+  // 3. CR Roster
+  const crWrap = document.getElementById('dir-cr-list');
+  let crHtml = '';
+  COURSES.filter(c => c.cr && Object.keys(c.cr).length > 0).forEach(c => {
+    Object.entries(c.cr).forEach(([sec, info]) => {
+      crHtml += `
+        <div class="dir-item">
+          <div class="dir-info">
+            <div class="dir-title">${c.abbr} (Sec ${sec}) — CR: <strong>${info.name}</strong></div>
+            <div class="dir-sub">${info.phone} ${info.remarks ? '('+info.remarks+')' : ''}</div>
+          </div>
+          <a href="tel:${info.phone}" class="btn-pill">📞 Call</a>
+        </div>
+      `;
+    });
+  });
+  crWrap.innerHTML = crHtml;
+
+  // 4. TA / AA Roster
+  const taWrap = document.getElementById('dir-ta-list');
+  let taHtml = '';
+  COURSES.filter(c => c.taAa && (c.taAa.aa || c.taAa.ta)).forEach(c => {
+    taHtml += `
+      <div class="dir-item">
+        <div class="dir-info">
+          <div class="dir-title">${c.abbr} — ${c.full}</div>
+          <div class="dir-sub">AA: ${c.taAa.aa || 'None'} · TA: ${c.taAa.ta || 'None'}</div>
+        </div>
+        <button class="btn-pill" onclick="openCourseModal('${c.abbr}')">View</button>
+      </div>
+    `;
+  });
+  taWrap.innerHTML = taHtml;
+}
+
+/* ── MODAL SHEET TOUCH GESTURES (SWIPE DOWN TO CLOSE) ── */
+function closeModalOnBg(e) {
+  if (e.target.classList.contains('modal-overlay')) {
+    haptic(8);
+    e.target.classList.remove('open');
+  }
+}
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('open'));
+}
+
+function setupSheetGestures() {
+  const sheetMap = {
+    'course-sheet': () => closeCourseModalOnly(),
+    'member-sheet': () => closeMemberModalOnly()
+  };
+
+  Object.entries(sheetMap).forEach(([id, closeFn]) => {
+    const sheet = document.getElementById(id);
+    if (!sheet) return;
+
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+
+    sheet.addEventListener('touchstart', e => {
+      if (sheet.scrollTop <= 0) {
+        startY = e.touches[0].clientY;
+        isDragging = true;
+      }
+    }, { passive: true });
+
+    sheet.addEventListener('touchmove', e => {
+      if (!isDragging) return;
+      currentY = e.touches[0].clientY;
+      const dy = currentY - startY;
+      if (dy > 0) {
+        sheet.style.transform = `translateY(${dy}px)`;
+      }
+    }, { passive: true });
+
+    sheet.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      const dy = currentY - startY;
+      if (dy > 110) {
+        haptic(10);
+        closeFn();
+      }
+      sheet.style.transform = '';
+      startY = 0;
+      currentY = 0;
+    });
+  });
+}
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAllModals();
 });
 
-function showExitToast() {
-  const t = document.getElementById('exit-toast');
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 1900);
-}
-
-// ─────────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────────
-buildPersonSelect();
-buildSubjectList();
-
-// Restore the full last view (person + selection + tab) from a previous visit.
-const saved = loadPersisted();
-if (saved) {
-  activePerson     = saved.activePerson || null;
-  selectedSubjects = saved.selectedSubjects || [];
-  activeTab        = saved.activeTab || 'center';
-  compareMode      = !!saved.compareMode && selectedSubjects.length > 0;
-  comparePeople    = Array.isArray(saved.comparePeople) ? [...saved.comparePeople] : [null, null];
-  while (comparePeople.length < 2) comparePeople.push(null);
-  comparePeopleMode = !!saved.comparePeopleMode;
-  document.getElementById('person-select').value = activePerson || '';
-  // We don't auto-reopen a student sheet on a fresh load.
-  modalStudent = null;
-}
-updatePersonBar();
-updateCompareToggle();
-filterSubjectList();
-
-// Seed the history stack: a bottom trap (for the exit guard) + the live view.
-try {
-  history.replaceState({ trap: true }, '');
-  history.pushState({ app: true, snap: getSnapshot() }, '');
-} catch (e) { historyOK = false; }
-
-render();
+window.onload = initApp;
 </script>
 </body>
 </html>
