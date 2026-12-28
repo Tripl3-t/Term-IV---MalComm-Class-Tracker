@@ -33,7 +33,7 @@
   --bg: #ffffff; --panel: #f3f4f6; --raised: #ffffff; --line: #e3e5e8; --line-strong: #c3c8ce;
   --text: #101214; --muted: #59606a; --link: #6a4d00;
   --accent: #101214; --on-accent: #ffffff; --on-accent-2: #efd9a0;
-  --course: #0a6660; --gold: #efd9a0; --gold-soft: #f7ecd0; --gold-soft-text: #4a3600;
+  --course: #0a6660; --me: #e8e0ff; --me-text: #47278f; --gold: #efd9a0; --gold-soft: #f7ecd0; --gold-soft-text: #4a3600;
   --st-off-bg: #fee2e2; --st-off-text: #991b1b; --st-off-line: #c81e1e;
   --st-new-bg: #dbeafe; --st-new-text: #1e3a8a; --st-new-line: #1d4ed8;
   --st-ask-bg: #ffe8cc; --st-ask-text: #7a3a00; --st-ask-line: #a34a00;
@@ -46,7 +46,7 @@
   --bg: #000000; --panel: #101112; --raised: #17191b; --line: #25282b; --line-strong: #43484d;
   --text: #f4f4f2; --muted: #a1a6ab; --link: #efd9a0;
   --accent: #efd9a0; --on-accent: #171204; --on-accent-2: #4a3a10;
-  --course: #5fd8ca; --gold-soft: #2b2411; --gold-soft-text: #efd9a0;
+  --course: #5fd8ca; --me: #2c2150; --me-text: #d0beff; --gold-soft: #2b2411; --gold-soft-text: #efd9a0;
   --st-off-bg: #3d1216; --st-off-text: #fecaca; --st-off-line: #f98080;
   --st-new-bg: #11275a; --st-new-text: #dbeafe; --st-new-line: #76a9fa;
   --st-ask-bg: #3b2206; --st-ask-text: #fed7aa; --st-ask-line: #fb923c;
@@ -129,9 +129,11 @@ main { padding-block: 26px calc(var(--nav-h) + 32px); }
 .act { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 44px; padding: 0 15px; border-radius: 22px; background: var(--gold-soft); color: var(--gold-soft-text); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .act svg { width: 18px; height: 18px; }
 .act:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
-.self { font-size: 14px; font-weight: 500; padding: 0 4px; }
 .mates { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
 .mates > span { color: var(--muted); font-size: 13.5px; }
+.mates > .own { color: var(--text); font-weight: 600; }
+.mates > span small, .count { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.mate.self { background: var(--me); color: var(--me-text); }
 .mates + .mates { margin-top: 8px; }
 .mate { min-height: 40px; padding: 0 14px; border-radius: 20px; background: var(--gold-soft); color: var(--gold-soft-text); font-size: 14px; font-weight: 500; }
 .mate:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
@@ -478,11 +480,6 @@ function filterNames(input) {
 }
 const picker = id => `<div class="picker"><div class="search">${icon('find')}<input id="${id}" name="find-name" type="search" autocomplete="off" aria-label="Search names" placeholder="Name or roll number…" oninput="filterNames(this)"></div><div class="names" translate="no">${nameButtons(STUDENTS)}</div></div>`;
 
-/** Splits a course's Malcomm students into the same section and the other one. */
-function matesIn(course, me) {
-  const all = STUDENTS.filter(s => s.roll !== me.roll).map(s => ({ s, c: s.courses.find(c => c.a === course.a) })).filter(x => x.c);
-  return { near: all.filter(x => x.c.s === course.s).map(x => x.s), far: all.filter(x => x.c.s !== course.s) };
-}
 /** Everyone who shares a course, most classes together first. */
 function closest(me) {
   return STUDENTS.filter(s => s.roll !== me.roll).map(s => ({ s, ...shared(me, s) })).filter(x => x.together.length || x.apart.length)
@@ -504,12 +501,11 @@ function renderHome() {
   const mine = sch.data ? sch.data.classes.filter(e => takes(me, e)) : [], now = indiaNow();
   const nextOf = a => mine.find(e => e.c === a && e.k === 'c' && e.st === 'live' && !isOver(e, now));
   const courses = me.courses.map(c => {
-    const co = courseOf(c.a), { near, far } = matesIn(c, me), next = nextOf(c.a);
+    const co = courseOf(c.a), next = nextOf(c.a);
     return `<div class="course">
       <button type="button" class="course-top" onclick="openCourse('${c.a}')"><strong>${courseLink(nameOf(co))}</strong>
-        <small>${sectionText(c)}${esc(profText(co))}${next ? `<br>Next on ${when(next)}` : ''}</small></button>
-      <div class="mates">${near.length ? near.map(s => mate(s)).join('') : '<span>No one else from Malcomm in this class</span>'}</div>
-      ${far.length ? `<div class="mates"><span>Section ${far[0].c.s}</span>${far.map(x => mate(x.s, 'far')).join('')}</div>` : ''}
+        <small>${esc(profText(co))}${next ? `<br>Next on ${when(next)}` : ''}</small></button>
+      ${classLists(c.a, me)}
     </div>`;
   }).join('');
   const people = closest(me);
@@ -530,6 +526,17 @@ function courseLink(name) {
   return `<span class="course-link">${esc(name.slice(0, at))}</span><span style="white-space:nowrap"><span class="course-link">${esc(name.slice(at))}</span>${icon('right')}</span>`;
 }
 const mate = (s, cls = '') => `<button type="button" class="mate ${cls}" onclick="openPerson('${s.roll}')">${esc(s.name)}</button>`;
+
+/** Everyone from Malcomm in a course, one line per section with its headcount. The chosen person's section and name come first. */
+function classLists(abbr, me, titled = false) {
+  const own = me?.courses.find(c => c.a === abbr), split = courseOf(abbr).sections?.length > 1;
+  const taking = STUDENTS.flatMap(s => s.courses.filter(c => c.a === abbr).map(c => ({ s, sec: c.s })));
+  const order = first => (a, b) => (b === first) - (a === first);
+  return [...new Set(taking.map(x => x.sec))].sort().sort(order(own?.s)).map(sec => {
+    const people = taking.filter(x => x.sec === sec).map(x => x.s).sort(order(me)), mine = own?.s === sec && !!own;
+    return `<div class="mates">${split || !titled ? `<span class="${mine ? 'own' : ''}">${split ? 'Section ' + sec : 'From Malcomm'} <small>(${people.length})</small></span>` : ''}${people.map(s => mate(s, s === me ? 'self' : own && !mine ? 'far' : '')).join('')}</div>`;
+  }).join('');
+}
 
 function homeNext(mine, now) {
   if (sch.data) return mine.length ? nextUp(mine.filter(e => e.st === 'live' && !isOver(e, now))[0], now) : '';
@@ -560,8 +567,7 @@ function openPicker() { trail = []; openSheet(() => title('Whose courses?') + pi
 function openCourse(abbr) {
   openSheet(() => {
     const c = courseOf(abbr), me = studentOf(sch.person), missing = [];
-    const sections = [...new Set(STUDENTS.flatMap(s => s.courses.filter(x => x.a === abbr).map(x => x.s)))].sort();
-    const people = sections.map(sec => `<div class="mates">${c.sections?.length > 1 ? `<span>Section ${sec}</span>` : ''}${STUDENTS.filter(s => s.courses.some(x => x.a === abbr && x.s === sec)).map(s => s === me ? `<strong class="self">${esc(s.name)}</strong>` : mate(s)).join('')}</div>`).join('');
+    const people = classLists(abbr, me, true), total = STUDENTS.filter(s => s.courses.some(x => x.a === abbr)).length;
     const rows = [];
     (c.zoom || []).forEach(z => rows.push(`<li><div class="row"><span><strong>Zoom</strong><small>${esc(z.prof)}, studio ${esc(z.studio)}. Passcode ${esc(z.password)}</small></span><a class="btn small" href="${esc(z.link)}" target="_blank" rel="noopener">${icon('video')} Join Zoom</a></div></li>`));
     Object.entries(c.cr || {}).forEach(([sec, r]) => rows.push(`<li><div class="row"><span><strong>${esc(r.name)}</strong><small>CR${c.sections?.length > 1 ? ' for section ' + sec : ''}. ${esc(r.phone)}${r.remarks ? ' (' + esc(r.remarks) + ')' : ''}</small></span><a class="btn small" href="tel:${esc(r.phone)}">${icon('call')} Call CR</a></div></li>`));
@@ -573,7 +579,7 @@ function openCourse(abbr) {
     if (!Object.keys(c.gcCodes || {}).length) missing.push('Classroom code');
     if (!Object.keys(c.cr || {}).length) missing.push('CR');
     return `${title(nameOf(c))}<p>${esc(profText(c))}</p>
-      <h3>From Malcomm</h3>${people || `<p>${c.noRoster ? 'The student list hasn’t been shared yet.' : 'No one is taking this course.'}</p>`}
+      <h3>From Malcomm${total ? ` <small class="count">(${total})</small>` : ''}</h3>${people || `<p>${c.noRoster ? 'The student list hasn’t been shared yet.' : 'No one is taking this course.'}</p>`}
       <h3>Contacts and links</h3><ul>${rows.join('')}</ul>${missing.length ? `<p>Not shared yet: ${missing.join(', ')}.</p>` : ''}`;
   });
 }
@@ -584,7 +590,7 @@ function openPerson(roll) {
     const line = (c, extra) => `<li><button type="button" class="row" onclick="openCourse('${c.a}')"><span><strong class="course-link">${esc(nameOf(courseOf(c.a)))}</strong><small>${extra}</small></span>${icon('right')}</button></li>`;
     const part = (h, items) => items.length ? `<h3>${h}</h3><ul>${items.join('')}</ul>` : '';
     const go = `<button type="button" class="btn" onclick="pickPerson('${s.roll}')">Switch to ${esc(s.name)}</button>`;
-    if (!me || me === s) return title(s.name) + `<p>${s.roll}</p>` + part('Courses', s.courses.map(c => line(c, sectionText(c) + esc(profText(courseOf(c.a)))))) + go;
+    if (!me || me === s) return title(s.name) + `<p>${s.roll}</p>` + part('Courses', s.courses.map(c => line(c, sectionText(c) + esc(profText(courseOf(c.a)))))) + (me ? '' : go);
     const { together, apart } = shared(me, s), rest = s.courses.filter(c => !me.courses.some(x => x.a === c.a));
     return title(s.name) + `<p>${together.length ? `${plural(together.length, 'course')} together with ${esc(me.name)}` : `No courses together with ${esc(me.name)}`}</p>`
       + part('Together', together.map(x => line(x.mine, sectionText(x.mine) + esc(profText(courseOf(x.mine.a))))))

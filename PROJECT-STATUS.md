@@ -19,7 +19,8 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 - Cancelled is red, new slot is blue, always with words too. Each is reported on its own, even days apart. Deleted cells show as "Removed from the sheet". `SCHEDULE-PLAN.md` lists every odd edit and its result.
 - If a large part of the sheet vanishes, the last good copy stays for up to three days. If the loss is real, run `acceptBigChange` in Apps Script.
 - The schedule opens with one shared passcode, which `setup` creates (16 random characters), because the saved file is public. The app's link alone is not a lock. The sheet link, GitHub key and passcode live only in Apps Script's Script properties.
-- Anything tappable has a button shape with words, or a row arrow; everything else is plain text. Courses are teal underlined links, people are gold. No icon-only buttons except back, close, week arrows and the light/dark switch. Contacts is grouped like the old Directory: Zoom, emails, Classroom codes, CRs, TAs and AAs.
+- Anything tappable has a button shape with words, or a row arrow; everything else is plain text. Courses are teal underlined links, people are gold. The chosen person is violet, same shape as the others (tapping it lists their own courses), and comes first in their own section, which is bold; every section shows its headcount. No icon-only buttons except back, close, week arrows and the light/dark switch. Contacts is grouped like the old Directory: Zoom, emails, Classroom codes, CRs, TAs and AAs.
+- Only Schedule needs the passcode; Contacts and Home stay open (user's decision, 28 December 2026).
 - If the passcode changes, change it in both Apps Script projects and run `setup` in the first.
 - Security: only `doGet`, `state`, `turnOn`, `turnOff` and `morning` may lack a trailing `_` in the calendar project; anything else could be called by a visitor (a test checks this). `index.html` has a content policy that allows only the font and schedule addresses, so a new outside service must be added there. Search engines are asked not to list the page.
 - Calendar sync recognises people by the roll number in their college address and refuses everyone else. A calendar file download is the backup.
@@ -37,8 +38,7 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 
 ## Next steps
 1. After the first morning, check that both timers ran.
-2. Decide whether Contacts should also need the passcode.
-3. When the GitHub key expires, create a new one and update `GITHUB_TOKEN`.
+2. When the GitHub key expires, create a new one and update `GITHUB_TOKEN`.
 
 ## Last updated
 2026-12-28, Claude Code.
