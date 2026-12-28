@@ -495,6 +495,7 @@ const profText = co => co.profs?.length ? co.profs.join(' and ') : 'Professor no
 function renderHome() {
   const me = studentOf(sch.person), pane = $('pane-home');
   if (!me) {
+    if ($('find-first')) return; // already showing: redrawing would wipe a name being typed
     pane.innerHTML = `<h1 class="page">Who are you?</h1><p class="empty" style="padding:0">Pick your name to see your courses, classmates and schedule.</p>${picker('find-first')}`;
     return;
   }
