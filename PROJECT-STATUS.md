@@ -33,7 +33,8 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 - Classmates see Google's "unverified app" warning once when they connect.
 - After editing the calendar code, use Deploy, Manage deployments, Edit, New version, so its address stays the same.
 - The sheet has gaps: DMR session 16 is missing, FSAFA Sec-A stops at session 10, IW Digital Transformation is absent.
-- No Classroom codes; Pricing Management's section-to-faculty split is unknown; no roster for IW Digital Transformation.
+- Google Classroom codes: 24 added on 31 December 2026 from the MBA Office's file. None yet for Decision making using R, FSAFA and IW Digital Transformation; Contacts says so. Add them as `gcCodes` in the `COURSES` line.
+- Pricing Management's section-to-faculty split is unknown; no roster for IW Digital Transformation.
 - The page is public and includes class reps' phone numbers, Zoom passcodes and course group emails.
 
 ## Next steps
@@ -41,4 +42,4 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 2. When the GitHub key expires, create a new one and update `GITHUB_TOKEN`.
 
 ## Last updated
-2026-12-28, Claude Code.
+2026-12-31, Claude Code.
