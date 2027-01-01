@@ -812,7 +812,7 @@ function renderSchedule() {
   const focus = document.activeElement && view.contains(document.activeElement) ? document.activeElement.id : '';
   let html = `
     <div class="sch-top">
-      <div class="sch-fresh">${freshness(data, now)} <a href="${esc(data.link)}" target="_blank" rel="noopener">Open the college sheet</a></div>
+      <div class="sch-fresh">${freshness(data)} <a href="${esc(data.link)}" target="_blank" rel="noopener">Open the college sheet</a></div>
     </div>${warnings(data, now)}`;
   if (!person) html += '<div class="sch-empty">Choose a name above to see only that person’s classes and quizzes.</div>';
   else html += personSchedule(person, data, now);
@@ -821,10 +821,11 @@ function renderSchedule() {
   if (focus && schEl(focus)) schEl(focus).focus({ preventScroll: true });
 }
 
-function freshness(data, now) {
-  if (!data.checked) return '';
-  const c = stampDay(data.checked);
-  return `Checked ${c.d === now.d ? 'today' : c.d === addDays(now.d, -1) ? 'yesterday' : shortDay(c.d)}, ${clock(c.m)}.`;
+/** Always the real date, and only from a check that read the sheet, so a stuck update is easy to spot. */
+function freshness(data) {
+  if (!data.good) return '';
+  const c = stampDay(data.good);
+  return `Last updated ${shortDay(c.d)}, ${clock(c.m)}.`;
 }
 function warnings(data, now) {
   const out = [], good = data.good ? shortDay(stampDay(data.good).d) : '';

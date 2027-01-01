@@ -5,7 +5,7 @@ A single-page class tracker for 26 MalComm students at IIM Kashipur: who takes w
 
 ## What is built
 - **Live since 28 December 2026:** the redesigned app, 19 courses, 112 enrolments. Pick a person and Home (courses, classmates, next class, changes), Schedule and Contacts all follow. The matrix, Courses tab and Compare tab are gone: tapping a person shows what they share with you. True black dark mode that follows the device unless switched.
-- **Running:** `schedule-sync/Code.gs`, in the "Malcomm Term VI Tracker" Apps Script project in the user's college account. It reads the MBA Office's sheet between 6 and 7 am and saves an encrypted `schedule.json` to `Tripl3-t/malcomm-schedule-data`. Run by hand on 28 December 2026: 497 classes, none unreadable.
+- **Running:** `schedule-sync/Code.gs`, in the "Malcomm Term VI Tracker" Apps Script project in the user's college account. It reads the MBA Office's sheet between 6 and 7 am and saves an encrypted `schedule.json` to `Tripl3-t/malcomm-schedule-data`. It has run by itself every morning since 29 December 2026, at 6:12 am. Run by hand on 1 January 2027 after the office changed the sheet at 10:05 am: all 497 classes matched the sheet exactly.
 - **Running for the user's account:** `calendar-sync/`, the "Malcomm Calendar Sync" Apps Script project, open to college accounts only. It adds a separate "Classes" calendar to each person's own account and updates it every morning after 7. On 28 December 2026 all 80 of the user's classes matched the sheet by date, time and room. The app's button is connected (`CALENDAR_URL` in `index.html`).
 
 ## Live URLs
@@ -17,6 +17,7 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 ## Decisions made
 - Everything in the app is in `index.html`; course and student data are the `COURSES` and `STUDENTS` lines. The course list is repeated in `Code.gs`: change both each term, then run `node calendar-sync/make-shared.mjs` and paste `Shared.gs` into the calendar project.
 - Cancelled is red, new slot is blue, always with words too. Each is reported on its own, even days apart. Deleted cells show as "Removed from the sheet". `SCHEDULE-PLAN.md` lists every odd edit and its result.
+- Schedule shows the real date and time of the last successful update ("Last updated Fri 1 Jan, 11:20 am"), never "today", so a stuck update is easy to spot (user's request, 1 January 2027).
 - If a large part of the sheet vanishes, the last good copy stays for up to three days. If the loss is real, run `acceptBigChange` in Apps Script.
 - The schedule opens with one shared passcode, which `setup` creates (16 random characters), because the saved file is public. The app's link alone is not a lock. The sheet link, GitHub key and passcode live only in Apps Script's Script properties.
 - Anything tappable has a button shape with words, or a row arrow; everything else is plain text. Courses are teal underlined links, people are gold. The chosen person is violet, same shape as the others (tapping it lists their own courses), and comes first in their own section, which is bold; every section shows its headcount. No icon-only buttons except back, close, week arrows and the light/dark switch. Contacts is grouped like the old Directory: Zoom, emails, Classroom codes, CRs, TAs and AAs.
@@ -27,7 +28,8 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 - The same 26 people carry over each term, matched by roll number. Missing details are shown as missing.
 
 ## Known problems and what was not tested
-- The automatic morning run has not happened yet; only the first run by hand has.
+- The sheet is checked once a day, so a change made after about 6 am shows the next morning unless `dailyCheck` is run by hand in Apps Script.
+- The calendar sync's own automatic morning run has not been confirmed.
 - Not tested: real phones, Safari, screen readers, joining the Zoom meetings, call and email links.
 - Calendar sync is proven for one real account only. Its morning update ran by hand without errors; changes and removal are tested only against a stand-in for Google.
 - Classmates see Google's "unverified app" warning once when they connect.
@@ -38,8 +40,8 @@ Open `index.html`, or run `python -m http.server` in this folder. Tests: `node -
 - The page is public and includes class reps' phone numbers, Zoom passcodes and course group emails.
 
 ## Next steps
-1. After the first morning, check that both timers ran.
+1. Nothing to build. The sheet stays on one check a day (user's choice, 1 January 2027); every three hours was offered.
 2. When the GitHub key expires, create a new one and update `GITHUB_TOKEN`.
 
 ## Last updated
-2026-12-31, Claude Code.
+2027-01-01, Claude Code.
